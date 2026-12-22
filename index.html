@@ -27,6 +27,20 @@ a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible
 .method{padding:clamp(110px,14vw,190px) 0}.method-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(55px,9vw,150px)}.method h2{font-size:clamp(48px,6vw,86px);line-height:.95;letter-spacing:-.05em;margin:0;position:sticky;top:120px}.flow{position:relative;padding-left:54px}.flow-line{position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:#d1d4da}.flow-line .fill{display:block;width:100%;height:100%;background:var(--blue);transform:scaleY(0);transform-origin:top}.step{position:relative;padding:0 0 70px}.step:before{content:"";position:absolute;left:-48px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}.step span{font-size:13px;color:var(--blue);font-weight:700}.step h3{font-size:clamp(30px,3vw,44px);letter-spacing:-.035em;margin:6px 0 9px}.step p{max-width:55ch;color:var(--muted);margin:0;font-size:17px}
 .stack{background:var(--ink);color:#f6f5f0;padding:clamp(110px,13vw,180px) 0}.stack h2{font-size:clamp(48px,6vw,84px);line-height:.95;letter-spacing:-.05em;margin:0 0 64px;max-width:11ch}.stack-row{display:grid;grid-template-columns:.65fr 1.8fr;gap:40px;border-top:1px solid #3a404b;padding:24px 0}.stack-row:last-child{border-bottom:1px solid #3a404b}.stack-row strong{color:#91a5ff}.stack-row p{margin:0;color:#c4c8d1;font-size:18px}
 .contact{padding:clamp(110px,14vw,190px) 0}.contact-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(55px,9vw,150px);align-items:end}.contact h2{font-size:clamp(54px,7vw,102px);line-height:.9;letter-spacing:-.055em;margin:0;max-width:8ch}.contact-copy p{font-size:20px;color:var(--muted);max-width:40ch}.contact-list{margin-top:30px;border-top:1px solid var(--line)}.contact-list a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}.contact-list a:hover{color:var(--blue)}footer{padding:28px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+
+.hub{padding:0 var(--pad) clamp(90px,10vw,140px)}
+.hub-group{max-width:var(--max);margin:0 auto 54px}
+.hub-group h3{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 18px}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.hub-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.hub-card h4{font-size:21px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.hub-card .meta{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hub-card p{margin:0;color:#505765;font-size:15px;flex:1}
+.hub-card a{font-weight:700;text-decoration-thickness:2px;margin-top:8px}
+.hub-card a:after{content:" \2197";color:var(--blue)}
+.hub-card.featured{background:var(--ink);color:#f5f5f0;border-color:var(--ink)}
+.hub-card.featured p{color:#b7bdc8}
+.hub-card.featured .meta{color:#8da4ff}
 @media(max-width:900px){.nav-right a:not(.contact-link){display:none}.hero{grid-template-columns:1fr;padding-top:110px}.hero h1{font-size:clamp(52px,14vw,82px);max-width:10ch}.portrait-zone{min-height:560px}.portrait-frame{width:min(470px,86%)}.first-proof{grid-template-columns:1fr;gap:12px}.proof-links{justify-content:flex-start;gap:28px}.manifesto-grid,.method-layout,.contact-grid{grid-template-columns:1fr}.method h2{position:static}.projects-track{display:block;width:auto}.project{width:auto;min-height:auto;grid-template-columns:1fr;padding-top:90px;padding-bottom:110px}.browser{transform:none;box-shadow:14px 16px 0 rgba(17,21,29,.12)}.project:nth-child(2) .browser{box-shadow:14px 16px 0 rgba(255,255,255,.08)}.project-copy{max-width:680px}.project-visual{order:-1}.stack-row{grid-template-columns:1fr;gap:8px}.contact h2{max-width:11ch}}
 @media(max-width:560px){.nav{height:64px}.nav-right{gap:12px}.contact-link{font-size:13px}.hero{padding-top:96px}.hero-actions{align-items:flex-start;flex-direction:column}.portrait-zone{min-height:470px}.portrait-slab{inset:9% 0 4% 10%}.first-proof{padding-top:20px}.proof-links{gap:20px}.manifesto,.method,.stack,.contact{padding-top:92px;padding-bottom:92px}.principle{grid-template-columns:80px 1fr}.project{padding-left:20px;padding-right:20px}.fact{grid-template-columns:90px 1fr}.contact-list a{gap:20px;overflow-wrap:anywhere}footer{flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.portrait-frame{clip-path:none!important}.hero h1 .word{transform:none!important}.projects-track{transform:none!important}.flow-line .fill{transform:none!important}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
@@ -54,7 +68,7 @@ a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible
 </div>
 <div class="first-proof">
 <strong>SELECTED SYSTEMS</strong>
-<div class="proof-links"><a href="#cactus">AI patient acquisition <span>01</span></a><a href="#palmer">Reusable implementation blueprint <span>02</span></a><a href="#vybe">Passenger product architecture <span>03</span></a></div>
+<div class="proof-links"><a href="#p-redagave">Live client system <span>01</span></a><a href="#p-sonoran">Landscape design demo <span>02</span></a><a href="#p-galan">Roofing demo <span>03</span></a></div>
 </div>
 </section>
 
@@ -74,52 +88,45 @@ a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible
 
 <section id="work">
 <div class="wrap projects-head">
-<h2>Three projects. Three kinds of technical proof.</h2>
-<p>Each case study is based on work I actually built. Prototype, demonstration, and architecture scope are labeled plainly. No invented production metrics.</p>
+<h2>Every project. Live and working.</h2>
+<p>Every site below is live right now &mdash; click any of them. One paying client, my own agency, and full demo builds for local service businesses, most with working lead capture, booking, and AI voice agents. Every link verified December 22, 2026.</p>
 </div>
-<div class="projects-stage">
-<div class="projects-track">
-<article class="project" id="cactus">
-<div class="project-copy">
-<div class="project-no">01 / AI + CRM PRESALES POC</div>
-<h3>Cactus Chiropractic</h3>
-<p class="project-summary">A patient-acquisition demonstration connecting inbound demand, CRM, voice and SMS follow-up, booking logic, and pipeline visibility.</p>
-<div class="fact"><b>Problem</b><span>Missed opportunities and disconnected follow-up across lead capture, communication, booking, and pipeline.</span></div>
-<div class="fact"><b>My role</b><span>Discovery framing, solution mapping, customer-facing demonstration, integration points, and implementation scope.</span></div>
-<div class="fact"><b>Stack</b><span>CRM workflows, AI voice concept, Twilio voice/SMS, calendar logic, APIs and webhooks.</span></div>
-<a class="project-link" href="https://cactus-chiro.vibepreview.app/revenue-system" target="_blank" rel="noreferrer">Open prototype</a>
-<p class="truth">Prototype and demonstration environment. Production deployment and business-result metrics are not claimed.</p>
+<div class="hub">
+<div class="hub-group">
+<h3>Client &amp; agency</h3>
+<div class="hub-grid">
+<article class="hub-card featured" id="p-redagave"><span class="meta">Live client &middot; Phoenix metro, AZ</span><h4>Red Agave Landscaping</h4><p>Paying client. Landscaping website with CRM lead capture and Rosa, an AI voice agent that answers calls and books estimates.</p><a href="https://redagavelandscapingaz.com/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">My agency</span><h4>Blair Digital Studios</h4><p>Websites, AI voice agents, and automation systems for local service businesses.</p><a href="https://theblairdigitalstudios.com/" target="_blank" rel="noreferrer">Visit live site</a></article>
 </div>
-<div class="project-visual"><div class="browser"><div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HLnt4NY7v1TCrCALr9EyOnyIdH/97fee396-fe08-4bae-b821-38948f650ec5.png" alt="Cactus Chiropractic revenue system prototype"></div></div>
-</article>
-
-<article class="project" id="palmer">
-<div class="project-copy">
-<div class="project-no">02 / IMPLEMENTATION BLUEPRINT</div>
-<h3>Palmer &amp; Herman</h3>
-<p class="project-summary">A second chiropractic solution showing how reusable system logic can be adapted without pretending every customer has the same workflow.</p>
-<div class="fact"><b>Decision</b><span>Separate reusable revenue-system logic from client-specific presentation, messaging, and workflow requirements.</span></div>
-<div class="fact"><b>My role</b><span>Adapted the solution narrative, flow, lead-capture experience, follow-up model, and implementation boundaries.</span></div>
-<div class="fact"><b>SE value</b><span>Shows repeatability with enough flexibility to preserve customer discovery and client-specific constraints.</span></div>
-<a class="project-link" href="https://palmer-chiropractic.vibepreview.app/revenue-system" target="_blank" rel="noreferrer">Open prototype</a>
-<p class="truth">Prototype and demonstration environment. Production deployment and business-result metrics are not claimed.</p>
 </div>
-<div class="project-visual"><div class="browser"><div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HLnt4NY7v1TCrCALr9EyOnyIdH/b33fc4eb-695e-4aba-b4bf-feb912833159.png" alt="Palmer and Herman Chiropractic revenue system prototype"></div></div>
-</article>
-
-<article class="project" id="vybe">
-<div class="project-copy">
-<div class="project-no">03 / PRODUCT ARCHITECTURE</div>
-<h3>VYBE Passenger</h3>
-<p class="project-summary">A passenger-side mobile product for music, food, mood, and voice recommendations, structured as a coordinated product and technical system.</p>
-<div class="fact"><b>Scope</b><span>User flows, data objects, API responsibilities, voice and recommendation flows, subscription logic, and MVP priorities.</span></div>
-<div class="fact"><b>Stack</b><span>React Native / Expo, Supabase, Spotify integration, speech and recommendation services.</span></div>
-<div class="fact"><b>My role</b><span>Product discovery, technical coordination, system decomposition, prioritization, and implementation planning.</span></div>
-<a class="project-link" href="https://vybe-app-blue.vercel.app/" target="_blank" rel="noreferrer">Open VYBE on Vercel</a>
-<p class="truth">Product architecture and prototype work. This case study does not claim mature commercial-scale production operation.</p>
+<div class="hub-group">
+<h3>Landscaping, outdoor &amp; home services demos</h3>
+<div class="hub-grid">
+<article class="hub-card" id="p-sonoran"><span class="meta">Demo &middot; Phoenix, AZ</span><h4>Sonoran Landesign</h4><p>Custom pools and landscape design. Full demo site with an AI assistant concept.</p><a href="https://nanadoum81.github.io/sonoran-landesign/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Peoria, AZ</span><h4>Desert Rose Landscaping</h4><p>Landscaping, irrigation, and pavers. Demo site with booking and an AI assistant.</p><a href="https://nanadoum81.github.io/desert-rose-landscaping/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card" id="p-galan"><span class="meta">Demo &middot; Phoenix, AZ</span><h4>Galan Roofing</h4><p>Residential and commercial roofing. 21-page demo site with an estimate intake form.</p><a href="https://nanadoum81.github.io/galan-roofing/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo</span><h4>Salinas Valley Landscaping</h4><p>Landscape and irrigation, sprinkler installation. Full demo site.</p><a href="https://salinas-valley-landscaping-irrigation-zn9okl.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Phoenix, AZ</span><h4>Jose Landscaping</h4><p>Lawn care and shrubs. Demo site with an AI agent concept.</p><a href="https://jose-landscaping-azzm3n.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Phoenix, AZ</span><h4>Phoenix Tree Service</h4><p>Tree removal, trimming, and stump grinding. Full demo site.</p><a href="https://phoenix-tree-service-gkscwg.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
 </div>
-<div class="project-visual"><div class="browser"><div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3HLnt4NY7v1TCrCALr9EyOnyIdH/b9261426-99b0-4962-828c-9f3ee0e4f2ff.png" alt="VYBE passenger application on Vercel"></div></div>
-</article>
+</div>
+<div class="hub-group">
+<h3>Health, beauty &amp; wellness demos</h3>
+<div class="hub-grid">
+<article class="hub-card"><span class="meta">Demo &middot; Carefree, AZ</span><h4>Kore Pilates</h4><p>Boutique Pilates studio. Demo site with lead capture wired into a CRM, tested end to end.</p><a href="https://nanadoum81.github.io/kore-pilates/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Carefree, AZ</span><h4>Revital-AZ</h4><p>Medical spa and laser center. Multipage demo site.</p><a href="https://nanadoum81.github.io/landscaping-sites/revital-az/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Tempe, AZ</span><h4>OMNI Health Group</h4><p>Medical aesthetics. Demo site with Vera, a voice-only AI booking agent &mdash; booking and confirmation tested.</p><a href="https://omni-health-group-1bh4zy.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Scottsdale, AZ</span><h4>OLOS Euro Medspa</h4><p>European skin care in Old Town Scottsdale. Full demo site.</p><a href="https://olos-euro-medspa-peef9g.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Scottsdale, AZ</span><h4>BodySculpt by Tess</h4><p>CoolSculpting ELITE and body sculpting. Full demo site.</p><a href="https://bodysculpt-by-tess-i6o31p.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Scottsdale, AZ</span><h4>ThINK Pure Skin</h4><p>Skin, hair, and permanent makeup. Full demo site.</p><a href="https://think-pure-skin-preview-n0l2db-preview.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+</div>
+</div>
+<div class="hub-group">
+<h3>Food &amp; pets demos</h3>
+<div class="hub-grid">
+<article class="hub-card"><span class="meta">Demo &middot; Phoenix, AZ</span><h4>Cakes &amp; Ribbon by Design</h4><p>Custom cakes, pastries, and desserts. Full demo site.</p><a href="https://cakes-and-ribbon-by-designs-3rgzw9-preview.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+<article class="hub-card"><span class="meta">Demo &middot; Fountain Hills, AZ</span><h4>Mr &amp; Mrs P&rsquo;s Pet Grooming</h4><p>Pet grooming. Demo site with booking and an AI agent concept.</p><a href="https://mr-mrs-p-s-pet-grooming-4mbkf1.freebuff.site/" target="_blank" rel="noreferrer">Visit live site</a></article>
+</div>
 </div>
 </div>
 </section>
@@ -156,7 +163,7 @@ a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible
 <a href="mailto:nanadoum81@gmail.com"><span>Email</span><span>nanadoum81@gmail.com</span></a>
 <a href="tel:+16028101271"><span>Phone</span><span>602-810-1271</span></a>
 <a href="https://www.linkedin.com/in/emmanuel-nanadoum-7971b7a8" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>Open profile ↗</span></a>
-<a href="https://emmanuel-presales.higgsfield.app/Emmanuel_Nanadoum_Solutions_Engineer_Resume.pdf" target="_blank" rel="noreferrer"><span>Resume</span><span>Open PDF ↗</span></a>
+<a href="resume.html" target="_blank" rel="noreferrer"><span>Resume</span><span>Open r&eacute;sum&eacute; ↗</span></a>
 </div>
 </div>
 </div>
@@ -181,16 +188,6 @@ a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible
   gsap.from(".portrait-caption",{y:24,opacity:0,duration:.7,ease:"power3.out",delay:.75});
   gsap.to(".portrait-frame img",{yPercent:7,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
   gsap.from(".manifesto h2",{y:50,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:".manifesto",start:"top 72%"}});
-  var mm=gsap.matchMedia();
-  mm.add("(min-width: 901px)",function(){
-    var track=document.querySelector(".projects-track");
-    var panels=gsap.utils.toArray(".project");
-    var tween=gsap.to(track,{xPercent:-100*(panels.length-1)/panels.length,ease:"none",scrollTrigger:{trigger:".projects-stage",pin:true,scrub:1,end:function(){return "+="+(window.innerWidth*(panels.length-1.15));},invalidateOnRefresh:true}});
-    panels.forEach(function(panel){
-      var visual=panel.querySelector(".browser");
-      gsap.from(visual,{scale:.9,rotateY:-9,opacity:.55,ease:"power2.out",scrollTrigger:{trigger:panel,containerAnimation:tween,start:"left 78%",end:"left 42%",scrub:true}});
-    });
-  });
   gsap.to(".flow-line .fill",{scaleY:1,ease:"none",scrollTrigger:{trigger:".flow",start:"top 68%",end:"bottom 62%",scrub:true}});
   gsap.utils.toArray(".step").forEach(function(el){gsap.from(el,{x:32,opacity:0,duration:.75,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 82%"}});});
   gsap.utils.toArray(".stack-row").forEach(function(el,i){gsap.from(el,{x:i%2?24:-24,opacity:0,duration:.65,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});});
