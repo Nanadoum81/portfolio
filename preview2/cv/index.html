@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Emmanuel Nanadoum</title>
+<meta name="description" content="CV of Emmanuel Nanadoum, Forward Deployed Engineer.">
+<style>
+:root{--ink:#171423;--paper:#FAF9FC;--muted:#4C4763;--line:#E4DEF2;--violet:#57507F;--night:#0C0B11;--blue:#DCE9FB;--cream:#FFF1CF;--lav:#EAE4F8;--mint:#DFF2E4;--rose:#FBE3E8;--sand:#F3E7D8;--max:76rem;--header-h:4.25rem}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Avenir,"Avenir Next","Segoe UI",ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{position:fixed;top:0;left:0;right:0;height:var(--header-h);background:rgba(250,249,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+.header-inner{max-width:var(--max);margin:0 auto;padding:0 1.5rem;height:100%;display:flex;align-items:center;gap:1rem}
+.brand{font-weight:800;font-size:1.25rem;color:var(--ink);letter-spacing:-.5px}
+.brand:hover{text-decoration:none}
+.brand-dot{color:var(--violet)}
+.desktop-nav{margin-left:auto;display:flex;gap:1.75rem}
+.desktop-nav a{color:var(--ink);font-size:.98rem}
+.header-actions{margin-left:1.75rem;display:flex;gap:1rem;font-size:.92rem}
+.header-actions a{color:var(--muted)}
+main{max-width:var(--max);margin:0 auto;padding:calc(var(--header-h) + 3rem) 1.5rem 4rem}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet);margin-bottom:1.1rem}
+h1{font-size:3rem;line-height:1.12;font-weight:800;letter-spacing:-1px;max-width:16em;margin-bottom:1.4rem}
+.lede{font-size:1.16rem;color:var(--muted);max-width:44em;margin-bottom:1.1rem}
+.lede strong{color:var(--ink)}
+.langline{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;color:var(--muted);margin-bottom:2.6rem}
+.hero-grid{display:grid;grid-template-columns:1.6fr .8fr;gap:3rem;align-items:start}
+.hero-photo img{width:100%;border-radius:1.25rem;display:block}
+.hero-photo figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0 0 4rem}
+.stat{border-top:2px solid var(--ink);padding-top:.8rem}
+.stat b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.5px}
+.stat span{color:var(--muted);font-size:.95rem}
+section{margin-bottom:4.5rem}
+h2{font-size:2rem;font-weight:800;letter-spacing:-.6px;margin-bottom:.7rem}
+.sec-intro{color:var(--muted);max-width:46em;margin-bottom:2rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.case-card{border-radius:1.25rem;padding:1.8rem;display:flex;flex-direction:column;color:var(--ink)}
+.case-card:hover{text-decoration:none;filter:brightness(.985)}
+.tone-blue{background:var(--blue)}.tone-cream{background:var(--cream)}.tone-lav{background:var(--lav)}.tone-mint{background:var(--mint)}.tone-rose{background:var(--rose)}.tone-sand{background:var(--sand)}
+.case-domain{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.case-metric b{font-size:2rem;font-weight:800;letter-spacing:-.5px}
+.case-metric span{display:block;color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.case-card h3{font-size:1.35rem;font-weight:800;letter-spacing:-.3px;margin-bottom:.6rem;line-height:1.25}
+.case-card p{color:#35324A;font-size:1rem}
+.case-foot{margin-top:1.2rem;font-weight:700;color:var(--violet);font-size:.95rem}
+.all-link{display:inline-block;margin-top:1.6rem;font-weight:700}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
+.split ul{list-style:none}
+.split li{padding:.7rem 0;border-bottom:1px solid var(--line);font-size:1.02rem}
+.split li:last-child{border-bottom:none}
+.do-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.do-card{background:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.7rem}
+.do-card h3{font-size:1.15rem;font-weight:800;margin-bottom:.55rem}
+.do-card p{color:var(--muted);font-size:.99rem}
+.exp-list{list-style:none;counter-reset:exp}
+.exp-item{display:grid;grid-template-columns:15rem 1fr;gap:2rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.exp-item:last-child{border-bottom:none}
+.exp-when{font-family:ui-monospace,Menlo,monospace;font-size:.88rem;color:var(--muted)}
+.exp-item h3{font-size:1.12rem;font-weight:800;margin-bottom:.35rem}
+.exp-item p{color:var(--muted);font-size:.99rem;max-width:44em}
+.stack-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.stack-group{background:#fff;border:1px solid var(--line);border-radius:1.25rem;padding:1.5rem}
+.stack-group h3{font-size:1rem;font-weight:800;margin-bottom:.8rem}
+.stack-group ul{list-style:none}
+.stack-group li{padding:.32rem 0;color:var(--muted);font-size:.98rem}
+.stack-group li:first-child{color:var(--ink);font-weight:700}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.more-item{border-top:2px solid var(--ink);padding-top:1rem}
+.more-item h3{font-size:1.08rem;font-weight:800;margin-bottom:.4rem}
+.more-item p{color:var(--muted);font-size:.98rem}
+.contact-band{background:var(--night);color:#F4F2FA;border-radius:1.5rem;padding:2.6rem}
+.contact-band h2{color:#fff}
+.contact-band p{color:#C9C4DE;max-width:44em;margin-bottom:1.4rem}
+.contact-band a{color:#fff;font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:2rem}
+.foot-inner{max-width:var(--max);margin:0 auto;padding:1.6rem 1.5rem 2.4rem;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.case-hero{margin-bottom:2.5rem}
+.case-hero h1{font-size:2.5rem;max-width:22em}
+.back-link{font-family:ui-monospace,Menlo,monospace;font-size:.88rem;display:inline-block;margin-bottom:2rem}
+.prose h2{font-size:1.5rem;margin:2.2rem 0 .6rem}
+.prose p{color:#35324A;max-width:46em;margin-bottom:.9rem}
+.metric-band{border-radius:1.25rem;padding:1.6rem 1.8rem;margin:1.8rem 0 2.4rem}
+.metric-band b{font-size:1.9rem;font-weight:800}
+.metric-band span{display:block;color:var(--muted)}
+.cv h1{font-size:2.4rem}
+.cv h2{font-size:1.05rem;letter-spacing:2px;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:.35rem;margin:2.2rem 0 .9rem}
+.cv p,.cv li{font-size:1.02rem;color:#35324A}
+.cv ul{margin-left:1.3rem}
+.cv li{margin-bottom:.3rem}
+.cv .jobhead{display:flex;justify-content:space-between;font-weight:800;margin-top:1.1rem;color:var(--ink)}
+.cv .jobsub{font-style:italic;color:var(--muted)}
+.feat{background:#fff;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:.9rem;padding:1.2rem 1.4rem;margin-top:1rem}
+@media(max-width:820px){h1{font-size:2.1rem}.hero-grid,.split,.do-grid,.case-grid,.more-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stack-groups{grid-template-columns:1fr}.exp-item{grid-template-columns:1fr;gap:.4rem}.desktop-nav{display:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="../index.html">emmanuel<span class="brand-dot">.</span></a>
+<nav class="desktop-nav" aria-label="Main navigation">
+<a href="../cases/index.html">Cases</a><a href="../experience/index.html">Experience</a><a href="../stack/index.html">Stack</a><a href="../contact/index.html">Contact</a>
+</nav>
+<div class="header-actions"><a href="https://github.com/Nanadoum81" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/emmanuel-nanadoum-7971b7a8" target="_blank" rel="noreferrer">LinkedIn</a><a href="../cv/index.html">CV</a></div>
+</div></header>
+<main class="cv">
+<p class="eyebrow">CV</p>
+<h1>Emmanuel Nanadoum</h1>
+<p style="font-weight:700;letter-spacing:1px;margin:.4rem 0 .2rem">FORWARD DEPLOYED ENGINEER · AI IMPLEMENTATION &amp; CUSTOMER DEPLOYMENT</p>
+<p style="color:var(--muted)">New York Metro (Remote / Hybrid) · 602-810-1271 · nanadoum.emmanuel90@gmail.com · <a href="https://www.linkedin.com/in/emmanuel-nanadoum-7971b7a8">LinkedIn</a> · <a href="https://github.com/Nanadoum81">GitHub</a> · <a href="https://nanadoum81.github.io/portfolio/preview/assets/Emmanuel_Nanadoum_Resume.pdf">Download PDF</a></p>
+<h2>Professional Summary</h2>
+<p>Forward Deployed Engineer profile — I deploy AI systems inside real businesses, translating operational requirements into CRM, automation, web, and AI-enabled systems in production. Hands-on across discovery, configuration, UAT, launch, training, and post-launch support. 8+ years of consultative customer experience plus technical delivery with GoHighLevel, REST APIs, webhooks, Twilio, Supabase, and Vercel. Proof of work: led the complete end-to-end deployment of a Phoenix small business — website, CRM, AI receptionist, booking, and social presence — from kickoff to live production.</p>
+<h2>Core Skills</h2>
+<p><strong>Deployment &amp; Delivery:</strong> Field discovery, solution architecture, prototyping, integration, UAT, go-live, user training, documentation, adoption and expansion</p>
+<p><strong>CRM &amp; Automation:</strong> GoHighLevel, HubSpot, Salesforce, CRM pipelines, lead routing, appointment workflows, reminders, follow-up and review automation</p>
+<p><strong>Technical:</strong> REST APIs, webhooks, SQL, Python, JavaScript, LangChain, RAG, AI agents, HTML/CSS, Supabase/Postgres, Vercel, Git/GitHub, Jira, Twilio, troubleshooting</p>
+<h2>Professional Experience</h2>
+<div class="jobhead"><span>Principal Consultant — CRM, Automation &amp; Implementation, Blair Digital Studios | Remote</span><span>2020 – Present</span></div>
+<ul>
+<li>Lead client implementations from discovery and workflow mapping through configuration, integration, UAT, launch, training, and post-launch troubleshooting.</li>
+<li>Configure onboarding-ready CRM environments: 12-stage GoHighLevel pipeline, tagged lead routing, missed-call text-back, appointment reminders, no-show recovery, review requests, and follow-up sequences.</li>
+<li>Build and test customer-facing implementations before go-live, including a two-way AI receptionist workflow with a 13-step customer journey.</li>
+</ul>
+<div class="feat">
+<div class="jobhead"><span>Featured Deployment — Red Agave Landscaping LLC, Phoenix, AZ</span><span>Live in Production</span></div>
+<p class="jobsub">End-to-end deployment delivered through Blair Digital Studios · redagavelandscapingaz.com</p>
+<ul>
+<li><strong>Discovery &amp; provisioning:</strong> client intake and requirements; dedicated GoHighLevel sub-account with its own sales pipeline and owner access.</li>
+<li><strong>Configuration &amp; integration:</strong> 5-page production website on the client’s own domain with an AEO/SEO layer; both estimate forms connected directly into the CRM (verified end to end); booking calendar with confirmations and lead notifications.</li>
+<li><strong>AI implementation:</strong> "Rosa," a bilingual (English/Spanish) AI voice receptionist on a dedicated business line, plus an AI website chat assistant — trained on a custom knowledge base, able to answer questions and book estimates.</li>
+<li><strong>Testing, training &amp; go-live:</strong> every flow tested before launch; Google Business Profile optimized; review-request workflow set up; complete handover package delivered. Inbound leads began within days of launch. Now the reusable deployment template for every Blair client.</li>
+</ul>
+</div>
+<div class="jobhead"><span>Online Experience Advisor, DriveTime, Tempe, AZ</span><span>Jul 2026 – Sep 2026</span></div>
+<ul><li>Guided customers through digital vehicle, financing, documentation, and account workflows; documented cases in CRM and coordinated escalations in a high-volume, compliance-sensitive environment.</li></ul>
+<div class="jobhead"><span>Sales Representative, A Better Way Wholesale Autos, Naugatuck, CT</span><span>Sep 2017 – 2025</span></div>
+<ul><li>Managed a high-volume customer pipeline across financing, service, and documentation; maintained structured CRM follow-up and cross-functional handoffs, building repeat and referral business.</li></ul>
+<h2>Selected Technical Builds</h2>
+<ul>
+<li><strong>LangChain RAG Agent</strong> — retrieval-augmented agent over a business knowledge base: grounded answers with source citations, CRM lead-lookup tool, pytest suite, runs offline with no API key.</li>
+<li><strong>HighLevel Automation in Raw Python</strong> — a GoHighLevel CRM workflow rebuilt as code against the API: token auth, paginated pulls, lead filtering, write-back, CSV reporting, 13 tests.</li>
+<li><strong>CRM Answers with SQL</strong> — CRM export into SQLite; ten business questions in SQL; one-page CRM health report.</li>
+<li><strong>Lead List Cleaner</strong> — phone normalization and dedupe on phone or email; the intake stage behind CRM imports.</li>
+<li><strong>Permit Central</strong> — production pipeline: daily municipal permit pulls, scored contractor lead digests, email delivery via Resend; verified daily sends.</li>
+</ul>
+<h2>Education &amp; Professional Development</h2>
+<p><strong>B.S. Cybersecurity &amp; Information Assurance, Western Governors University</strong> — In Progress</p>
+<p>Software Engineering Training, TripleTen · HubSpot Customer Success &amp; Service Hub · Salesforce Trailhead · SQL Fundamentals · AWS / Cloud Fundamentals</p>
+</main>
+<footer><div class="foot-inner"><span>Emmanuel Nanadoum · Forward Deployed Engineer</span><span>New York Metro · Remote / Hybrid · English · Spanish</span></div></footer>
+</body>
+</html>
