@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a Free Website &amp; AI Audit — Blair Digital Studios</title>
+<style>
+body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1a1a1a}
+h1{font-size:28px}
+h2{font-size:19px;margin-top:28px}
+form{margin-top:24px}
+label{display:block;font-weight:bold;margin-top:16px}
+label .optional{font-weight:normal;color:#555}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;box-sizing:border-box;padding:10px;margin-top:6px;font-family:Georgia,serif;font-size:16px;border:1px solid #999;border-radius:4px}
+.consent{margin-top:18px;padding:14px 16px;background:#f4f1ea;border:1px solid #d8d2c4;border-radius:4px}
+.consent label{font-weight:normal;margin-top:0;display:flex;gap:10px;align-items:flex-start}
+.consent input[type=checkbox]{margin-top:6px;width:18px;height:18px;flex:none}
+button{margin-top:22px;background:#1a1a1a;color:#fff;font-family:Georgia,serif;font-size:17px;padding:12px 28px;border:none;border-radius:4px;cursor:pointer}
+button:hover{background:#333}
+.fineprint{font-size:14px;color:#444;margin-top:16px}
+#thankyou{display:none;margin-top:24px;padding:16px;background:#eef4ee;border:1px solid #b9cdb9;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Get a Free Website &amp; AI Audit</h1>
+<p><strong>Blair Digital Studios LLC</strong><br>
+53 Carolyn Circle, Naugatuck, CT 06770<br>
+Phone: (602) 810-1271 &nbsp;|&nbsp; Email: blairandfitch@gmail.com</p>
+
+<p>Tell us where to send your free audit. We review your website, your Google presence, and how your business handles new leads, then follow up with what we find — no charge and no obligation.</p>
+
+<form id="optin-form" action="#" method="post">
+  <label for="full-name">Full name
+    <input type="text" id="full-name" name="full_name" autocomplete="name" required>
+  </label>
+
+  <label for="phone">Phone number
+    <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+  </label>
+
+  <div class="consent">
+    <label for="sms-consent">
+      <input type="checkbox" id="sms-consent" name="sms_consent" value="yes">
+      <span>Yes, I agree to receive text messages from Blair Digital Studios at the phone number provided about my inquiry, appointments, and services. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, HELP for help. Consent is not a condition of purchase.</span>
+    </label>
+  </div>
+
+  <label for="email">Email <span class="optional">(optional)</span>
+    <input type="email" id="email" name="email" autocomplete="email">
+  </label>
+
+  <label for="business">Business name <span class="optional">(optional)</span>
+    <input type="text" id="business" name="business" autocomplete="organization">
+  </label>
+
+  <label for="message">Message <span class="optional">(optional)</span>
+    <textarea id="message" name="message" rows="4"></textarea>
+  </label>
+
+  <button type="submit">Request my free audit</button>
+
+  <p class="fineprint">By submitting this form, you agree to our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
+</form>
+
+<div id="thankyou" role="status">
+  <strong>Thank you — your request is in.</strong>
+  <p>Blair Digital Studios has received your information. We will follow up about your free audit shortly. Questions in the meantime? Call us at (602) 810-1271.</p>
+</div>
+
+<script>
+document.getElementById('optin-form').addEventListener('submit', function (event) {
+  event.preventDefault();
+  document.getElementById('optin-form').style.display = 'none';
+  document.getElementById('thankyou').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
