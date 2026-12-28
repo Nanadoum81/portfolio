@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmanuel Nanadoum — Forward Deployed Engineer</title>
+<meta name="description" content="Forward Deployed Engineer deploying AI systems inside real businesses — CRM, automation, voice AI. Production deployments and proof of work.">
+<style>
+:root{--paper:#FAFAF7;--ink:#16150F;--muted:#5C594E;--line:#E3E0D5;--accent:#B44A1F;--card:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;background:rgba(250,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font-weight:700;color:var(--ink);letter-spacing:.2px}
+.brand b{color:var(--accent);font-weight:700}
+.nav nav a{color:var(--muted);margin-left:22px;font-size:14.5px}
+.nav nav a:hover{color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.5fr .9fr;gap:44px;align-items:center;padding:64px 0 52px}
+.kicker{font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:46px;line-height:1.12;font-weight:600;letter-spacing:-.5px;margin-bottom:18px}
+.lede{font-size:18.5px;color:var(--muted);max-width:34em;margin-bottom:26px}
+.actions a{display:inline-block;padding:11px 20px;border-radius:8px;font-size:15px;margin-right:10px}
+.actions .primary{background:var(--ink);color:#fff}
+.actions .primary:hover{background:var(--accent);text-decoration:none}
+.actions .secondary{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.actions .secondary:hover{border-color:var(--ink);text-decoration:none}
+.photo img{width:100%;border-radius:14px;display:block;box-shadow:0 18px 40px rgba(22,21,15,.16)}
+.photo figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:600;letter-spacing:-.3px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px;max-width:44em}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principle{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.principle span{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.principle p{margin-top:8px;font-size:15px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card.featured{grid-column:1/-1;border-color:var(--ink)}
+.meta{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.card a{margin-top:14px;font-size:14.5px;font-weight:600}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step{padding:6px 0}
+.step .n{font-family:Georgia,serif;font-size:26px;color:var(--accent)}
+.step h3{font-size:17px;margin:4px 0 6px}
+.step p{color:var(--muted);font-size:15px}
+.stackrow{display:flex;gap:24px;padding:15px 0;border-bottom:1px solid var(--line)}
+.stackrow:last-child{border-bottom:none}
+.stackrow strong{width:190px;flex:none;font-size:15px}
+.stackrow p{color:var(--muted);font-size:15px}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.contact-links a{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--ink);display:flex;justify-content:space-between;font-size:15px}
+.contact-links a:hover{border-color:var(--ink);text-decoration:none}
+.contact-links span:first-child{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:40px 0 36px}h1{font-size:34px}.principles,.grid,.steps,.contact-links{grid-template-columns:1fr}.stackrow{flex-direction:column;gap:4px}.stackrow strong{width:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top">Emmanuel Nanadoum <b>/ FDE</b></a><nav><a href="#deployments">Deployments</a><a href="#system">The System</a><a href="#method">Method</a><a href="#stack">Capabilities</a><a href="resume.html">Résumé</a></nav></div></header>
+<main class="wrap" id="top">
+<div class="hero">
+<div>
+<p class="kicker">Forward Deployed Engineer · AI Implementation &amp; Customer Deployment</p>
+<h1>I deploy AI systems inside real businesses.</h1>
+<p class="lede">8+ years customer-facing, now building and shipping production systems — CRM integrations, automation, and AI agents that customers run their operations on.</p>
+<div class="actions"><a class="primary" href="#deployments">See the proof</a><a class="secondary" href="resume.html">Résumé</a></div>
+</div>
+<figure class="photo"><img src="assets/emmanuel-linkedin.jpg" alt="Emmanuel Nanadoum"><figcaption>New York Metro · Remote / Hybrid</figcaption></figure>
+</div>
+
+<section id="deployments">
+<h2>Production deployments</h2>
+<p class="sub">Systems running for real businesses today — scoped, built, deployed, and handed over by me end to end.</p>
+<div class="grid">
+<article class="card featured"><span class="meta">In production · Paying client</span><h3>Red Agave Landscaping</h3><p>Full deployment for a Phoenix landscaping company: website, CRM pipeline, booking calendar, and Rosa — a bilingual AI voice receptionist answering calls and booking estimates on a live business line. Discovery to go-live, training and handover included.</p><a href="https://redagavelandscapingaz.com/" target="_blank" rel="noreferrer">Visit live site →</a></article>
+<article class="card"><span class="meta">In production · Automation pipeline</span><h3>Permit Central — Lead Pipeline</h3><p>Production automation that pulls municipal permit data daily, scores and renders contractor lead digests, and delivers them by email — running unattended with verified daily sends.</p><a href="https://permitcentralaz.com/" target="_blank" rel="noreferrer">Visit live site →</a></article>
+<article class="card"><span class="meta">Deployment · Verified end to end</span><h3>OMNI Health Group</h3><p>AI booking deployment: Vera, a voice AI agent, books real appointments through the live calendar flow — booking and confirmation tested end to end.</p><a href="https://omni-health-group-1bh4zy.freebuff.site/" target="_blank" rel="noreferrer">Visit live site →</a></article>
+</div>
+</section>
+
+<section id="system">
+<h2>The Revenue System — one system, four stages</h2>
+<p class="sub">Four public builds that compose a single pipeline: intake, integration, analytics, agent. Every stage is open source and testable.</p>
+<div class="grid">
+<article class="card"><span class="meta">Stage 01 · Intake · Python</span><h3>Lead List Cleaner</h3><p>Normalizes and dedupes raw prospect lists on phone or email — the data hygiene every CRM deployment starts with.</p><a href="https://github.com/Nanadoum81/lead-csv-cleaner" target="_blank" rel="noreferrer">View code on GitHub →</a></article>
+<article class="card"><span class="meta">Stage 02 · Integration · Python · REST API</span><h3>HighLevel Automation in Raw Python</h3><p>A CRM workflow rebuilt as code against the HighLevel API: token auth, pagination, lead filtering, write-back, CSV reporting.</p><a href="https://github.com/Nanadoum81/ghl-python-automation" target="_blank" rel="noreferrer">View code on GitHub →</a></article>
+<article class="card"><span class="meta">Stage 03 · Analytics · Python · SQL</span><h3>CRM Answers with SQL</h3><p>Loads a CRM export into SQLite and answers ten business questions in SQL — funnel conversion, revenue by source, stale-deal detection — and generates a one-page CRM health report.</p><a href="https://github.com/Nanadoum81/crm-sql-answers" target="_blank" rel="noreferrer">View code on GitHub →</a></article>
+<article class="card"><span class="meta">Stage 04 · Agent · LangChain · RAG</span><h3>LangChain RAG Agent</h3><p>Retrieval-augmented agent over a business knowledge base — grounded answers with source citations, plus a CRM lead-lookup tool. Pytest suite; runs offline with no API key.</p><a href="https://github.com/Nanadoum81/langchain-rag-agent" target="_blank" rel="noreferrer">View code on GitHub →</a></article>
+</div>
+</section>
+
+<section id="method">
+<h2>How I run a deployment</h2>
+<p class="sub">Forward deployed means working from the customer's side of the table — and staying through adoption.</p>
+<div class="steps">
+<div class="step"><div class="n">01</div><h3>Discovery in the field</h3><p>Embed with the customer. Map the real workflow, systems, data, and constraints, and define what a successful deployment has to prove.</p></div>
+<div class="step"><div class="n">02</div><h3>Architecture &amp; integration</h3><p>Design the system around their stack: data flow, API and webhook boundaries, access and security, tradeoffs stated plainly.</p></div>
+<div class="step"><div class="n">03</div><h3>Build &amp; validate</h3><p>Build the working system, not a mockup. Validate against real data and real users in UAT before anyone calls it done.</p></div>
+<div class="step"><div class="n">04</div><h3>Deploy &amp; drive adoption</h3><p>Go live, train the team, document the handover, and keep iterating post-launch until usage and outcomes show up in their numbers.</p></div>
+</div>
+</section>
+
+<section id="stack">
+<h2>The FDE toolkit</h2>
+<div class="stackrow"><strong>Languages &amp; data</strong><p>Python, SQL, TypeScript/JavaScript, REST APIs, webhooks, HTML/CSS, Git/GitHub.</p></div>
+<div class="stackrow"><strong>AI systems</strong><p>LangChain, RAG, vector stores, MCP, AI voice agents, LLM integrations, Twilio.</p></div>
+<div class="stackrow"><strong>Platforms</strong><p>GoHighLevel, HubSpot, Salesforce, Supabase/Postgres, Vercel, Jira.</p></div>
+<div class="stackrow"><strong>Deployment practice</strong><p>Discovery, solution architecture, prototyping, UAT, go-live, training, documentation, adoption and expansion.</p></div>
+</section>
+
+<section id="contact">
+<h2>Looking for a Forward Deployed Engineer?</h2>
+<p class="sub">I am targeting Forward Deployed Engineer roles — New York metro, remote or hybrid — deploying AI and CRM systems inside customer operations.</p>
+<div class="contact-links">
+<a href="mailto:nanadoum81@gmail.com"><span>Email</span><span>nanadoum81@gmail.com</span></a>
+<a href="tel:+16028101271"><span>Phone</span><span>602-810-1271</span></a>
+<a href="https://www.linkedin.com/in/emmanuel-nanadoum-7971b7a8" target="_blank" rel="noreferrer"><span>LinkedIn</span><span>Open profile ↗</span></a>
+<a href="https://github.com/Nanadoum81" target="_blank" rel="noreferrer"><span>GitHub</span><span>Open profile ↗</span></a>
+</div>
+</section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%"><span>Emmanuel Nanadoum · Forward Deployed Engineer</span><span>New York Metro · Remote / Hybrid</span></div></footer>
+</body>
+</html>
