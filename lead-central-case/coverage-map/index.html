@@ -8,7 +8,7 @@
   :root{
     --ink:#0a0d12; --panel:#12161f; --panel2:#171c28; --line:#262d3d;
     --text:#e9e7de; --muted:#9aa3b2; --gold:#d9a441; --gold-ink:#171106;
-    --live:#e3b341; --ranked:#12805f; --partial:#5c4718; --nofeed:#472227; --unmapped:#1b202a;
+    --live:#e3b341; --ranked:#12805f; --partial:#5c4718; --unmapped:#1b202a;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{background:var(--ink); color:var(--text);
@@ -26,7 +26,7 @@
   .legend span{display:inline-flex; align-items:center; gap:7px;}
   .sw{width:16px; height:16px; border-radius:4px; border:1px solid var(--line); display:inline-block;}
   .sw.live{background:var(--live);} .sw.ranked{background:var(--ranked);}
-  .sw.partial{background:var(--partial);} .sw.nofeed{background:var(--nofeed);}
+  .sw.partial{background:var(--partial);}
   .sw.unmapped{background:var(--unmapped);}
   .map-scroll{overflow-x:auto; padding-bottom:6px;}
   .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:5px; min-width:620px;}
@@ -40,7 +40,6 @@
   .tile.live{background:linear-gradient(160deg,#f0c35c,var(--live)); color:var(--gold-ink); border-color:#8a6a1d;}
   .tile.ranked{background:var(--ranked); color:#eafff5;}
   .tile.partial{background:var(--partial); color:#f2ddab;}
-  .tile.nofeed{background:var(--nofeed); color:#e3b3b9;}
   .tile.unmapped{background:var(--unmapped); color:#77808f;}
   .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px;
     padding:22px; margin-top:22px;}
@@ -49,7 +48,6 @@
   .st-live{background:var(--live); color:var(--gold-ink);}
   .st-ranked{background:var(--ranked); color:#eafff5;}
   .st-partial{background:var(--partial); color:#f2ddab;}
-  .st-nofeed{background:var(--nofeed); color:#e3b3b9;}
   .st-unmapped{background:var(--unmapped); color:#9aa3b2;}
   .panel h2{font-size:clamp(20px,3vw,27px); font-weight:800;}
   .panel h2 .rank{color:var(--gold); font-size:.62em; font-weight:700; letter-spacing:.5px; display:block; margin-top:4px;}
@@ -77,14 +75,13 @@
     <div class="chips">
       <span class="chip"><b>2</b>&nbsp;states live today</span>
       <span class="chip"><b>15</b>&nbsp;adapters ranked in the build order</span>
-      <span class="chip"><b>86,771</b>&nbsp;contractor establishments mapped (CBP 2023)</span>
+      <span class="chip"><b>81,495</b>&nbsp;contractor establishments mapped (CBP 2023)</span>
       <span class="chip"><b>0</b>&nbsp;feeds requiring an API key</span>
     </div>
     <div class="legend">
       <span><i class="sw live"></i>Live — running today</span>
       <span><i class="sw ranked"></i>Verified feed — in build order</span>
       <span><i class="sw partial"></i>Feed exists — partial / not lead-grade</span>
-      <span><i class="sw nofeed"></i>No programmatic feed</span>
       <span><i class="sw unmapped"></i>Not yet mapped</span>
     </div>
   </header>
@@ -186,44 +183,13 @@ RI:{n:"Rhode Island",s:"partial",st:"Feed exists — dead since 2020",
   size:"80,874 records — data ends Jan 2020", cad:"None — feed is dead",
   con:"Yes — contractor full name, company, and license number (historical roster only)",
   conc:"956 contractor establishments (state rank #14) · Providence metro 1,490 (#12)",
-  note:"A rich schema that stopped flowing in 2020. Current Providence permitting is OpenGov/ViewPoint portal-only. Useful only as a historical contractor roster."},
-/* NO FEED */
-ME:{n:"Maine",s:"nofeed",st:"No programmatic feed",
-  feed:"None for municipal building permits",
-  size:"Only find: LUPC land-use layer, 278 records (unorganized territories only)", cad:"—",
-  con:"Partial at best — LUPC lists the permittee (applicant), not the contractor",
-  conc:"1,553 contractor establishments (state rank #12) · Portland metro 683",
-  note:"Portland permits run on a Tyler EnerGov portal with no API; Bangor is paper/PDF only; the state Socrata portal is defunct. No nightly-API build exists in Maine today."},
-VT:{n:"Vermont",s:"nofeed",st:"No verified feed",
-  feed:"None verified",
-  size:"State catalog (data.vermont.gov) verified empty for permits — 0 results", cad:"—",
-  con:"—",
-  conc:"711 contractor establishments (state rank #16) · Burlington metro 219",
-  note:"One <b>unverified</b> lead: Burlington's BTVstat Hub lists OpenGov permit datasets (seen only via a third-party mirror). Montpelier is SmartGov search-only; Vermont has no county permit offices."},
-NH:{n:"New Hampshire",s:"nofeed",st:"No programmatic feed",
-  feed:"None found",
-  size:"NH GRANIT / Geodata Portal carries no building-permit layer (absence unverified)", cad:"—",
-  con:"—",
-  conc:"1,533 contractor establishments (state rank #13)",
-  note:"Manchester — the largest city — has no portal at all; trade applications are printed, signed, and mailed. Nashua is paper/PDF-email only. Only 31 of 234 towns have any online portal."},
-WV:{n:"West Virginia",s:"nofeed",st:"No programmatic feed",
-  feed:"None",
-  size:"State publishes only Census aggregate counts (3,962 housing units authorized in 2025)", cad:"—",
-  con:"—",
-  conc:"785 contractor establishments (state rank #15)",
-  note:"Charleston has no online portal at all — paper/in-person only. Huntington is a login-only contractor portal. Verdict in the survey: skip in the nightly pipeline; revisit only if a city launches open data."},
-DE:{n:"Delaware",s:"nofeed",st:"No programmatic feed",
-  feed:"None anywhere in the state",
-  size:"State catalog (data.delaware.gov) verified empty for building permits — 0 results", cad:"—",
-  con:"—",
-  conc:"694 contractor establishments (state rank #17)",
-  note:"Wilmington and New Castle County run ePlans/status lookups with no API. Delaware has no statewide building code; permitting is fragmented by design — the sparsest state in the survey."}
+  note:"A rich schema that stopped flowing in 2020. Current Providence permitting is OpenGov/ViewPoint portal-only. Useful only as a historical contractor roster."}
 };
 var UNMAPPED = "Not yet mapped — this state is outside the Dec 29, 2026 Eastern Seaboard survey (ME → FL). No feed data has been collected for it yet.";
-var POS = {AK:[0,0],VT:[9,0],NH:[10,0],ME:[11,0],
+var POS = {AK:[0,0],
 WA:[0,1],ID:[1,1],MT:[2,1],ND:[3,1],MN:[4,1],WI:[5,1],MI:[6,1],NY:[8,1],MA:[9,1],RI:[10,1],
 OR:[0,2],NV:[1,2],WY:[2,2],SD:[3,2],IA:[4,2],IL:[5,2],IN:[6,2],OH:[7,2],PA:[8,2],NJ:[9,2],CT:[10,2],
-CA:[0,3],UT:[1,3],CO:[2,3],NE:[3,3],MO:[4,3],KY:[5,3],WV:[6,3],VA:[7,3],MD:[8,3],DE:[9,3],DC:[10,3],
+CA:[0,3],UT:[1,3],CO:[2,3],NE:[3,3],MO:[4,3],KY:[5,3],VA:[7,3],MD:[8,3],DC:[10,3],
 AZ:[1,4],NM:[2,4],KS:[3,4],AR:[4,4],TN:[5,4],NC:[7,4],SC:[8,4],
 OK:[3,5],LA:[4,5],MS:[5,5],AL:[6,5],GA:[7,5],
 HI:[0,6],TX:[3,6],FL:[8,6]};
