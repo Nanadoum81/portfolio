@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Central — Start to Finish: A Step-by-Step Deployment Walkthrough</title>
+<style>
+  :root{
+    --paper:#fbfaf7;
+    --card:#ffffff;
+    --ink:#16150f;
+    --soft:#454138;
+    --muted:#837c6c;
+    --line:#e3ded2;
+    --line-dark:#c9c2b0;
+    --navy:#14213d;
+    --navy-soft:#1d2f52;
+    --gold:#c8871a;
+    --gold-soft:#fdf6ec;
+    --red:#b3372a;
+    --green:#1e7a46;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--navy);color:#fff;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- header ---------- */
+  .doc-head{background:var(--navy);color:#f2efe6;padding:52px 0 46px;}
+  .crumb{
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#a9b4cc;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .chip{
+    display:inline-block;padding:4px 12px;border:1px solid var(--gold);color:#f0c169;
+    border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  }
+  .doc-head h1{margin-top:24px;font-size:clamp(34px,5.4vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.02em;}
+  .doc-head h1 span{color:#f0c169;}
+  .doc-head .sub{margin-top:16px;max-width:760px;font-size:17.5px;line-height:1.6;color:#cfd6e6;}
+  .howto{
+    margin-top:26px;max-width:760px;background:var(--navy-soft);border:1px solid #2c4066;
+    border-left:4px solid var(--gold);border-radius:8px;padding:16px 20px;
+    font-size:14.5px;color:#cfd6e6;line-height:1.6;
+  }
+  .howto b{color:#f0c169;letter-spacing:.14em;text-transform:uppercase;font-size:11px;display:block;margin-bottom:5px;}
+  .who{
+    margin-top:30px;padding-top:22px;border-top:1px solid var(--navy-soft);
+    display:flex;gap:34px;flex-wrap:wrap;font-size:13.5px;color:#a9b4cc;
+  }
+  .who b{display:block;color:#fff;font-size:15px;letter-spacing:.02em;}
+
+  /* ---------- stat strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:none;background:var(--card);}
+  .stat{padding:24px 26px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .v{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;}
+  .stat .v em{font-style:normal;color:var(--gold);}
+  .stat .k{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.5;}
+
+  /* ---------- step spine ---------- */
+  .spine{position:relative;margin-top:8px;}
+  .step-sec{
+    position:relative;display:grid;grid-template-columns:72px 1fr;gap:0 26px;
+    padding:52px 0 8px;
+  }
+  .rail{position:relative;display:flex;flex-direction:column;align-items:center;}
+  .rail::after{
+    content:"";position:absolute;top:64px;bottom:-46px;width:3px;
+    background:linear-gradient(var(--line-dark),var(--line));border-radius:2px;
+  }
+  .step-sec.last .rail::after{display:none;}
+  .node{
+    width:58px;height:58px;border-radius:50%;flex:0 0 auto;z-index:1;
+    background:var(--navy);color:#fff;border:3px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 3px 10px rgba(20,33,61,.25);
+  }
+  .node.finish{background:var(--gold);border-color:var(--navy);color:var(--navy);font-size:21px;}
+  .step-body{min-width:0;}
+  .step-tag{
+    font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  }
+  .step-body h2{font-size:clamp(25px,3.6vw,34px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin:6px 0 12px;}
+  .step-lede{max-width:780px;color:var(--soft);margin-bottom:22px;}
+  .step-lede strong{color:var(--ink);}
+  .step-body p.para{max-width:780px;color:var(--soft);margin-bottom:16px;}
+  .step-body p.para strong{color:var(--ink);}
+
+  /* the thinking callout */
+  .why{
+    background:var(--gold-soft);border:1px solid #ecd9ae;border-left:5px solid var(--gold);
+    border-radius:10px;padding:20px 24px;margin:20px 0;max-width:820px;
+  }
+  .why .why-tag{
+    font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+    display:block;margin-bottom:7px;
+  }
+  .why p{font-size:15px;color:var(--soft);line-height:1.65;}
+  .why p strong{color:var(--ink);}
+  .why p + p{margin-top:9px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 32px;}
+
+  /* requirements (step 1) */
+  .reqs{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .req{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:flex;gap:16px;}
+  .req .rn{font-size:13px;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:3px 9px;height:fit-content;letter-spacing:.08em;white-space:nowrap;}
+  .req h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .req p{font-size:14.5px;color:var(--soft);line-height:1.6;}
+
+  /* architecture */
+  .arch-card{padding:26px 22px 18px;overflow-x:auto;}
+  .arch-card svg{min-width:860px;width:100%;height:auto;display:block;}
+  .arch-note{margin-top:14px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line-dark);padding-top:14px;}
+  .arch-note b{color:var(--soft);}
+  .stage-notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;}
+  .stage-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;}
+  .stage-note h3{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:7px;}
+  .stage-note h3 span{color:var(--gold);}
+  .stage-note p{font-size:14px;color:var(--soft);line-height:1.6;}
+  .stage-note p strong{color:var(--ink);}
+
+  /* build log (step 3) */
+  .buildlog{list-style:none;counter-reset:bl;}
+  .buildlog li{
+    display:flex;gap:18px;padding:18px 4px;border-bottom:1px solid var(--line);
+  }
+  .buildlog li:last-child{border-bottom:none;}
+  .buildlog .bn{
+    counter-increment:bl;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap;padding-top:3px;
+  }
+  .buildlog .bn::before{content:"B" counter(bl);}
+  .buildlog h3{font-size:16px;font-weight:700;margin-bottom:3px;}
+  .buildlog p{font-size:14.5px;color:var(--soft);line-height:1.6;max-width:700px;}
+  code,.mono{
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.88em;
+    background:#f1ede1;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink);
+    white-space:nowrap;
+  }
+  .stack-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+  .stack-list span{font-size:13.5px;font-weight:600;border:1px solid var(--line-dark);border-radius:999px;padding:6px 14px;background:#fff;color:var(--soft);}
+
+  /* deployment plan (step 4) */
+  .deploy-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:16px;}
+  .deploy-cell{background:var(--navy);color:#f2efe6;border-radius:12px;padding:22px 24px;}
+  .deploy-cell.gate-cell{background:#fff;border:2px solid var(--gold);color:var(--ink);}
+  .deploy-cell .t{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:21px;font-weight:800;letter-spacing:.02em;}
+  .deploy-cell .t em{font-style:normal;color:#f0c169;}
+  .deploy-cell.gate-cell .t em{color:var(--gold);}
+  .deploy-cell h3{font-size:14.5px;font-weight:700;margin:6px 0 4px;}
+  .deploy-cell p{font-size:13.5px;line-height:1.55;color:#cfd6e6;}
+  .deploy-cell.gate-cell p{color:var(--soft);}
+  .deploy-arrow{display:flex;align-items:center;font-size:24px;color:var(--gold);font-weight:800;}
+
+  /* watch it run (step 5) */
+  .demo-links{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px;}
+  .demo-cta{
+    display:block;border-radius:12px;padding:28px 30px;text-decoration:none;border-bottom:none;
+    background:var(--navy);color:#f2efe6;position:relative;overflow:hidden;
+  }
+  .demo-cta:hover{background:var(--navy-soft);}
+  .demo-cta .cta-tag{font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#f0c169;}
+  .demo-cta h3{font-size:23px;font-weight:800;letter-spacing:-.01em;margin:9px 0 7px;color:#fff;line-height:1.25;}
+  .demo-cta p{font-size:14.5px;color:#cfd6e6;line-height:1.6;max-width:520px;}
+  .demo-cta .go{margin-top:16px;display:inline-block;font-size:14px;font-weight:800;color:#f0c169;letter-spacing:.04em;}
+  .demo-cta.alt{background:#fff;border:2px solid var(--navy);color:var(--ink);}
+  .demo-cta.alt:hover{background:#f4f1e8;}
+  .demo-cta.alt .cta-tag{color:var(--gold);}
+  .demo-cta.alt h3{color:var(--navy);}
+  .demo-cta.alt p{color:var(--soft);}
+  .demo-cta.alt .go{color:var(--navy);}
+  .watch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+  .watch-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .watch-panel .wp-head{
+    padding:14px 20px;border-bottom:1px solid var(--line);
+    font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);
+    display:flex;justify-content:space-between;gap:10px;
+  }
+  .watch-panel .wp-head span:last-child{color:var(--gold);}
+  .console{
+    background:#0d1730;color:#d7deee;padding:20px 22px;overflow-x:auto;
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.85;white-space:pre;
+  }
+  .console .dim{color:#7e8db0;}
+  .console .bad{color:#ff8a66;font-weight:700;}
+  .console .ok{color:#8fce5a;}
+  .console .gate{color:#f0c169;font-weight:700;}
+  .digest{font-size:14.5px;}
+  .digest-head{padding:16px 20px 11px;border-bottom:1px solid var(--line);}
+  .digest-head .from{font-size:12px;color:var(--muted);}
+  .digest-head .from b{color:var(--ink);}
+  .digest-head .subj{font-size:17px;font-weight:800;color:var(--ink);margin-top:2px;}
+  .digest-head .meta{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5;}
+  .digest-row{display:flex;justify-content:space-between;gap:14px;padding:11px 20px;border-bottom:1px solid var(--line);}
+  .digest-row .addr{font-weight:700;font-size:14px;color:var(--ink);}
+  .digest-row .city{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+  .digest-row .desc{font-size:13px;color:var(--soft);margin-top:1px;line-height:1.5;}
+  .digest-row .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .digest-row .val{font-weight:800;font-size:14.5px;color:var(--ink);white-space:nowrap;text-align:right;}
+  .digest-row .val small{display:block;font-weight:400;font-size:10px;color:var(--muted);margin-top:2px;}
+  .digest-foot{padding:11px 20px;background:#faf7ee;font-size:11.5px;color:var(--muted);line-height:1.6;}
+
+  /* phoenix nights (step 6) */
+  .nights{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);margin-bottom:16px;}
+  .night{padding:22px 24px;border-right:1px solid var(--line);text-align:left;}
+  .night:last-child{border-right:none;}
+  .night .d{font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .night .n{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:6px;}
+  .night .s{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5;}
+  .night.zero{background:#fdf1ef;}
+  .night.zero .n{color:var(--red);}
+  .night.zero .d{color:var(--red);}
+  .pm{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);}
+  .pm div{padding:24px 28px;border-bottom:1px solid var(--line);}
+  .pm div:nth-child(odd){border-right:1px solid var(--line);}
+  .pm div:nth-last-child(-n+2){border-bottom:none;}
+  .pm h3{font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+  .pm p{font-size:15px;color:var(--soft);}
+  .pm p strong{color:var(--ink);}
+  .pm .rule-cell{grid-column:1 / -1;background:var(--gold-soft);border-right:none !important;}
+  .pm .rule-cell h3{color:var(--gold);}
+
+  /* results ledger (step 7) */
+  .ledger{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .ledger th,.ledger td{padding:15px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word;}
+  .ledger th:nth-child(1){width:26%;}
+  .ledger th:nth-child(2){width:36%;}
+  .ledger th:nth-child(3){width:38%;}
+  .ledger tr:last-child td{border-bottom:none;}
+  .ledger th{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:#faf7ee;}
+  .ledger td.metric{font-weight:600;color:var(--soft);}
+  .ledger td.value{font-weight:800;font-size:17px;color:var(--ink);}
+  .ledger td.src{font-size:12.5px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.6;overflow-wrap:anywhere;}
+
+  /* close */
+  .next-list{list-style:none;}
+  .next-list li{position:relative;padding:14px 4px 14px 30px;border-bottom:1px solid var(--line);color:var(--soft);}
+  .next-list li:last-child{border-bottom:none;}
+  .next-list li::before{content:"→";position:absolute;left:6px;top:14px;color:var(--gold);font-weight:800;}
+  .next-list li strong{color:var(--ink);}
+  .bullets{list-style:none;}
+  .bullets li{position:relative;padding:16px 4px 16px 30px;border-bottom:1px solid var(--line);color:var(--soft);}
+  .bullets li:last-child{border-bottom:none;}
+  .bullets li::before{content:"▸";position:absolute;left:6px;top:16px;color:var(--gold);font-weight:800;}
+  .bullets li strong{color:var(--ink);}
+  .bullets .verb{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--navy);background:#e8ecf4;border-radius:4px;padding:2px 8px;margin-right:10px;vertical-align:2px;
+  }
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+  .links-list{list-style:none;}
+  .links-list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft);}
+  .links-list li:last-child{border-bottom:none;}
+  .links-list b{color:var(--ink);display:block;font-size:15.5px;}
+  .links-list .mono{white-space:normal;overflow-wrap:anywhere;}
+  a{color:var(--navy);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold);}
+  a:hover{background:var(--gold-soft);}
+  a.demo-cta{border-bottom:none;}
+
+  footer{
+    margin-top:64px;border-top:3px solid var(--navy);padding:26px 0 50px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  footer b{color:var(--ink);}
+
+  @media (max-width:960px){
+    .stage-notes{grid-template-columns:1fr 1fr;}
+    .deploy-flow{grid-template-columns:1fr;}
+    .deploy-arrow{justify-content:center;transform:rotate(90deg);padding:2px 0;}
+  }
+  @media (max-width:860px){
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);}
+    .reqs,.two-col,.pm,.watch-grid,.demo-links,.nights{grid-template-columns:1fr;}
+    .night{border-right:none;border-bottom:1px solid var(--line);}
+    .night:last-child{border-bottom:none;}
+    .console{font-size:11px;padding:16px;}
+    .pm div{border-right:none !important;}
+    .pm div:nth-last-child(-n+2){border-bottom:1px solid var(--line);}
+    .pm div:last-child{border-bottom:none;}
+    .card{padding:24px 20px;}
+    .ledger td.value{white-space:normal;}
+  }
+  @media (max-width:640px){
+    .step-sec{grid-template-columns:48px 1fr;gap:0 16px;padding-top:40px;}
+    .node{width:44px;height:44px;font-size:19px;border-width:2px;}
+    .rail::after{top:50px;}
+    .stage-notes{grid-template-columns:1fr;}
+    .wrap{padding:0 18px;}
+    /* ledger becomes stacked rows — no crushed columns */
+    .ledger,.ledger tbody,.ledger tr,.ledger td{display:block;width:auto !important;}
+    .ledger tr:first-child{display:none;}
+    .ledger tr{border-bottom:1px solid var(--line);padding:14px 0 16px;}
+    .ledger tr:last-child{border-bottom:none;}
+    .ledger td{border-bottom:none;padding:3px 20px;overflow-wrap:break-word;}
+    .ledger td.metric{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+    .ledger td.value{font-size:16.5px;padding-top:5px;}
+    .ledger td.src{padding-top:5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="doc-head">
+  <div class="wrap">
+    <div class="crumb">
+      <span>Forward Deployed Engineering · Case Study Walkthrough</span>
+      <span class="chip">● Live in Production</span>
+    </div>
+    <h1>Lead Central, <span>start to finish.</span></h1>
+    <p class="sub">One production system, walked through the way it was actually built: the problem,
+    the thinking that set the requirements, the architecture, the build, the deployment — and what
+    production taught on the night the biggest feed went silent. Every number on this page is
+    counted from the system's own data files and logs.</p>
+    <div class="howto">
+      <b>How to read this page</b>
+      Follow the numbered spine, Step 0 through Step 7. Each step shows <em>what</em> was done and,
+      in the gold panel, <em>why</em> — the decision behind it. The point is the thinking:
+      anyone can list features; this shows how the calls were made.
+    </div>
+    <div class="who">
+      <div>Engineer<b>Emmanuel Nanadoum</b></div>
+      <div>Studio<b>Blair Digital Studios</b></div>
+      <div>Run schedule<b>05:30 pull + render · 07:00 send</b></div>
+      <div>Evidence window<b>December 26–29, 2026</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v">1,917</div><div class="k">Permits pulled Dec 28 — the outage night</div></div>
+    <div class="stat"><div class="v">13<em>/13</em></div><div class="k">Digests delivered Dec 29 · 0 errors</div></div>
+    <div class="stat"><div class="v">9</div><div class="k">Source adapters · 8 live + 1 fail-loud</div></div>
+    <div class="stat"><div class="v">37,794</div><div class="k">Hartford CT records · second state</div></div>
+  </div>
+
+  <div class="spine">
+
+  <!-- STEP 0 — THE PROBLEM -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">0</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 0 · The Problem</span>
+      <h2>Contractors hear about work after it's already gone</h2>
+      <p class="step-lede">Contractors find work the slow way: word of mouth, lead marketplaces that
+      resell the same lead to five competitors, or driving past job sites hoping to spot one.
+      By the time a job is visible, someone else usually has it.</p>
+      <p class="para">Meanwhile, every city publishes the single best signal of upcoming trade work —
+      <strong>issued building permits</strong>, with the address, the scope of work, and often the job
+      value — as public open data. A permit issued today is a roof, a water heater, a solar install
+      that hasn't been staffed yet.</p>
+      <p class="para">The signal is real but unusable in raw form. Each municipality publishes on a
+      different platform — ArcGIS FeatureServers, Socrata, Accela and EnerGov exports — with a
+      different schema, different field names, different date formats, and different failure modes.
+      No contractor is going to query nine government systems every morning. <strong>So the work
+      existed, the data existed, and nothing connected them.</strong></p>
+      <div class="why">
+        <span class="why-tag">The thinking</span>
+        <p>The problem was never a data shortage — it was an <strong>integration and trust</strong>
+        problem. The opportunity was to do the unglamorous work once, centrally: absorb every
+        feed's quirks into one dataset, and deliver it in the one form a contractor will actually
+        read — an email in the inbox before the workday starts. If the numbers in that email are
+        ever wrong or silently incomplete, the product is worthless, so correctness had to be
+        designed in from the start, not patched in later.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1 — THE THINKING -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">1</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 1 · The Thinking</span>
+      <h2>The requirements were set before a line of code</h2>
+      <p class="step-lede">Before building anything, the solution had to satisfy five requirements.
+      Every architectural decision in Step 2 traces back to one of these.</p>
+      <div class="reqs">
+        <div class="req"><span class="rn">R1</span><div>
+          <h3>Every morning, without a human</h3>
+          <p>The digest has to exist at 7 AM whether or not anyone is awake to run it. Scheduled,
+          unattended, end to end.</p></div></div>
+        <div class="req"><span class="rn">R2</span><div>
+          <h3>One digest, one dataset</h3>
+          <p>All feeds behave like a single source. A contractor sees "last night's permits,"
+          not nine portals stitched together.</p></div></div>
+        <div class="req"><span class="rn">R3</span><div>
+          <h3>Only what's relevant</h3>
+          <p>Filtered to each subscriber's trade and cities. A plumber never scrolls past roofing
+          permits to find work.</p></div></div>
+        <div class="req"><span class="rn">R4</span><div>
+          <h3>Never ship wrong numbers</h3>
+          <p>No invented values, no stale back-fill, no silent gaps. If a feed publishes a filler
+          value, it becomes null — never a fact. If a run is broken, the send doesn't go out.</p></div></div>
+        <div class="req"><span class="rn">R5</span><div>
+          <h3>Failure is a defect, not a surprise</h3>
+          <p>Inputs are other people's government servers; they <em>will</em> fail. Every failure
+          must be isolated, logged, and visible — by design, not by luck.</p></div></div>
+        <div class="req"><span class="rn">R6</span><div>
+          <h3>Proof over claims</h3>
+          <p>Every stage leaves a log. Anything said about this system — including everything on
+          this page — must be countable from its own files.</p></div></div>
+      </div>
+      <div class="why">
+        <span class="why-tag">The thinking</span>
+        <p>R4 and R5 are the requirements most demos skip, and they're the ones that matter in
+        production. A digest that's 95% right teaches subscribers to distrust 100% of it. So the
+        bar was set as: <strong>a silent data failure is the worst outcome this system can
+        produce</strong> — worse than a loud crash, worse than a late email. That single priority
+        explains the fail-loud adapter, the per-feed isolation, and the send gate you'll see below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 — THE ARCHITECTURE -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">2</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 2 · The Architecture</span>
+      <h2>Nine adapters in, one dataset out</h2>
+      <p class="step-lede">One adapter per source, written against that feed's real field names,
+      date quirks, and status vocabulary. Everything downstream of ingest — schema, tagging,
+      rendering, transport, gating — is source-agnostic, which is why a second state later cost
+      <strong>one new adapter function</strong>.</p>
+
+      <div class="card arch-card">
+        <svg viewBox="0 0 1200 560" role="img" aria-label="Lead Central pipeline architecture diagram" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#14213d"/>
+            </marker>
+            <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#c8871a"/>
+            </marker>
+          </defs>
+
+          <text x="10" y="26" font-size="12" font-weight="700" letter-spacing="2.5" fill="#837c6c">SOURCES — 9 ADAPTERS</text>
+
+          <g font-size="13.5">
+            <rect x="10" y="44"  width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="68" font-weight="700" fill="#16150f">Mesa</text>
+            <text x="221" y="68" text-anchor="end" fill="#837c6c" font-size="12">Socrata</text>
+
+            <rect x="10" y="92"  width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="116" font-weight="700" fill="#16150f">Phoenix</text>
+            <text x="221" y="116" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS</text>
+
+            <rect x="10" y="140" width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="164" font-weight="700" fill="#16150f">Tempe</text>
+            <text x="221" y="164" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS</text>
+
+            <rect x="10" y="188" width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="212" font-weight="700" fill="#16150f">Peoria</text>
+            <text x="221" y="212" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS</text>
+
+            <rect x="10" y="236" width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="260" font-weight="700" fill="#16150f">Maricopa County</text>
+            <text x="221" y="260" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS</text>
+
+            <rect x="10" y="284" width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="308" font-weight="700" fill="#16150f">Gilbert</text>
+            <text x="221" y="308" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS</text>
+
+            <rect x="10" y="332" width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="356" font-weight="700" fill="#16150f">Scottsdale</text>
+            <text x="221" y="356" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS</text>
+
+            <rect x="10" y="380" width="225" height="38" rx="7" fill="#fff" stroke="#c9c2b0"/>
+            <text x="24" y="404" font-weight="700" fill="#16150f">Tucson</text>
+            <text x="221" y="404" text-anchor="end" fill="#837c6c" font-size="12">ArcGIS · 2 layers</text>
+
+            <rect x="10" y="428" width="225" height="38" rx="7" fill="#fdf1ef" stroke="#b3372a" stroke-dasharray="5 4"/>
+            <text x="24" y="452" font-weight="700" fill="#b3372a">Chandler</text>
+            <text x="221" y="452" text-anchor="end" fill="#b3372a" font-size="11">FAIL-LOUD · NO API</text>
+          </g>
+
+          <g stroke="#14213d" stroke-width="1.4" opacity="0.45">
+            <line x1="235" y1="63"  x2="318" y2="100"/>
+            <line x1="235" y1="111" x2="318" y2="106"/>
+            <line x1="235" y1="159" x2="318" y2="112"/>
+            <line x1="235" y1="207" x2="318" y2="118"/>
+            <line x1="235" y1="255" x2="318" y2="124"/>
+            <line x1="235" y1="303" x2="318" y2="130"/>
+            <line x1="235" y1="351" x2="318" y2="136"/>
+            <line x1="235" y1="399" x2="318" y2="142"/>
+          </g>
+          <line x1="235" y1="447" x2="318" y2="148" stroke="#b3372a" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.8"/>
+
+          <g>
+            <rect x="320" y="58" width="180" height="104" rx="10" fill="#14213d"/>
+            <text x="410" y="94" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#ffffff">INGEST</text>
+            <text x="410" y="118" text-anchor="middle" font-size="12" fill="#cfd6e6">per-feed isolated pulls</text>
+            <text x="410" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#f0c169">05:30 nightly</text>
+
+            <rect x="545" y="58" width="185" height="104" rx="10" fill="#14213d"/>
+            <text x="637" y="94" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#ffffff">NORMALIZE</text>
+            <text x="637" y="118" text-anchor="middle" font-size="12" fill="#cfd6e6">one 14-field schema</text>
+            <text x="637" y="138" text-anchor="middle" font-size="12" fill="#cfd6e6">filler values → null</text>
+
+            <rect x="775" y="58" width="170" height="104" rx="10" fill="#14213d"/>
+            <text x="860" y="94" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#ffffff">TAG</text>
+            <text x="860" y="118" text-anchor="middle" font-size="12" fill="#cfd6e6">keyword rules engine</text>
+            <text x="860" y="138" text-anchor="middle" font-size="12" fill="#cfd6e6">trades per permit</text>
+
+            <rect x="990" y="58" width="200" height="104" rx="10" fill="#14213d"/>
+            <text x="1090" y="94" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#ffffff">RENDER</text>
+            <text x="1090" y="118" text-anchor="middle" font-size="12" fill="#cfd6e6">one digest per subscriber</text>
+            <text x="1090" y="138" text-anchor="middle" font-size="12" fill="#cfd6e6">filtered by trade + city</text>
+          </g>
+          <g stroke="#14213d" stroke-width="2">
+            <line x1="502" y1="110" x2="541" y2="110" marker-end="url(#arr)"/>
+            <line x1="732" y1="110" x2="771" y2="110" marker-end="url(#arr)"/>
+            <line x1="947" y1="110" x2="986" y2="110" marker-end="url(#arr)"/>
+          </g>
+
+          <line x1="1090" y1="164" x2="1090" y2="252" stroke="#14213d" stroke-width="2" marker-end="url(#arr)"/>
+
+          <g>
+            <rect x="990" y="256" width="200" height="104" rx="10" fill="#14213d"/>
+            <text x="1090" y="292" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#ffffff">DELIVER</text>
+            <text x="1090" y="316" text-anchor="middle" font-size="12" fill="#cfd6e6">send via Resend</text>
+            <text x="1090" y="336" text-anchor="middle" font-size="12" font-weight="700" fill="#f0c169">07:00 · message IDs logged</text>
+
+            <rect x="620" y="256" width="230" height="104" rx="10" fill="#ffffff" stroke="#14213d" stroke-width="2"/>
+            <text x="735" y="292" text-anchor="middle" font-size="16" font-weight="800" letter-spacing="1.5" fill="#14213d">MONITOR</text>
+            <text x="735" y="316" text-anchor="middle" font-size="12" fill="#454138">run-log + send-log, read back</text>
+            <text x="735" y="336" text-anchor="middle" font-size="12" fill="#454138">feed health verified at the feed</text>
+          </g>
+          <line x1="986" y1="308" x2="854" y2="308" stroke="#14213d" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="920" y="296" text-anchor="middle" font-size="11.5" fill="#454138">every send logged</text>
+
+          <path d="M 735 362 L 735 402 L 1090 402 L 1090 366" fill="none" stroke="#c8871a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrGold)"/>
+          <text x="912" y="424" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c8871a">THE GATE — an error row in the render log blocks the 07:00 send</text>
+
+          <rect x="320" y="452" width="560" height="62" rx="10" fill="#eef3ec" stroke="#1e7a46"/>
+          <text x="340" y="478" font-size="13.5" font-weight="700" fill="#1e7a46">SECOND STATE — HARTFORD, CT</text>
+          <text x="340" y="499" font-size="12.5" fill="#454138">37,794 records · CC0 ArcGIS feed · added as one adapter against this same map</text>
+          <path d="M 600 452 L 600 428 L 410 428 L 410 168" fill="none" stroke="#1e7a46" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        </svg>
+        <p class="arch-note"><b>How to read this map:</b> solid lines are the nightly data flow;
+        the gold dashed line is the control flow — monitoring gates delivery. The red dashed adapter
+        is deliberate: Chandler publishes no working public API, so its adapter raises an explicit
+        error on every run rather than returning a silent zero.</p>
+      </div>
+
+      <div class="stage-notes">
+        <div class="stage-note"><h3>Ingest <span>— the decision</span></h3>
+          <p><strong>Per-feed isolation.</strong> Each adapter runs in its own lane, so one feed's
+          failure or empty return is logged and the other feeds still deliver. No single city can
+          take down the night's dataset.</p></div>
+        <div class="stage-note"><h3>Normalize <span>— the decision</span></h3>
+          <p><strong>One 14-field schema, honest nulls.</strong> Every record is mapped to the same
+          fields. Values a feed publishes as filler — $0 valuations, for example — are converted to
+          null, never passed through as fact (R4).</p></div>
+        <div class="stage-note"><h3>Tag <span>— the decision</span></h3>
+          <p><strong>Identity is the source permit number.</strong> Sources are jurisdiction-disjoint
+          and every record carries its <code>permit_number</code> as its identity, so a permit can
+          never surface twice in a subscriber's digest.</p></div>
+        <div class="stage-note"><h3>Render <span>— the decision</span></h3>
+          <p><strong>One digest per subscriber, staged and logged.</strong> Each render lands in a
+          dated outbox with its lead count and status in <code>run-log.csv</code> — the artifact
+          exists before anything is sent.</p></div>
+        <div class="stage-note"><h3>Deliver <span>— the decision</span></h3>
+          <p><strong>Delivery is proven from the log, not assumed.</strong> Every send records the
+          Resend provider message ID or the error in <code>send-log.csv</code>. "Sent" is a row in
+          a file, not a hope.</p></div>
+        <div class="stage-note"><h3>Monitor <span>— the decision</span></h3>
+          <p><strong>The gate.</strong> If the morning's render log contains an error row, the
+          07:00 send does not go out for that date. Shipping nothing beats shipping wrong
+          numbers (R4, R5).</p></div>
+      </div>
+
+      <div class="why">
+        <span class="why-tag">The thinking — why fail-loud?</span>
+        <p>The Chandler adapter is the clearest statement of the design philosophy. The city
+        publishes no working public permit API. The easy move is a quiet empty result — the code
+        "works," the digest just never has Chandler in it, and nobody ever knows. Instead the
+        adapter <strong>raises a clear error on every run</strong>. A silent zero and a real zero
+        look identical in a dataset; only one of them is true. Fail-loud keeps them
+        distinguishable — the same reason a feed returning zero records gets reported as an
+        outage rather than a slow night.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3 — THE BUILD -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">3</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 3 · The Build</span>
+      <h2>Built in sequence, each stage earning the next</h2>
+      <p class="step-lede">The build order was deliberate: feeds first, verified against reality;
+      the shared schema second; the subscriber-facing pieces only once the data underneath them
+      could be trusted.</p>
+      <div class="card" style="padding-top:8px;padding-bottom:8px;">
+        <ol class="buildlog">
+          <li><span class="bn"></span><div>
+            <h3>Verify the feeds before writing queries</h3>
+            <p>Each source was checked against its own layer metadata — real field names, date
+            formats, status vocabulary. This stage caught feeds that looked live but were dead
+            (a retired Mesa dataset the city still published) and probe errors on our side
+            (Tucson and Gilbert, first queried with wrong field names). The findings live in
+            <code>FEED-REPORT.md</code>.</p></div></li>
+          <li><span class="bn"></span><div>
+            <h3>Write one adapter per source</h3>
+            <p><code>pull_permits.py</code> — nine adapters (ArcGIS, Socrata, Accela / EnerGov),
+            each encoding its feed's quirks, each isolated so its failure can't contaminate the
+            others. Tucson needed two layers: residential and commercial.</p></div></li>
+          <li><span class="bn"></span><div>
+            <h3>Normalize into the 14-field schema</h3>
+            <p>Address, ZIP, issue date, permit type, work description, estimated value,
+            applicant, contractor, permit number, latitude / longitude, city, source — one shape
+            for every record, with filler values nulled at the boundary.</p></div></li>
+          <li><span class="bn"></span><div>
+            <h3>Tag the trades</h3>
+            <p><code>tag_trades</code>, a keyword rules engine, reads the permit type and the
+            free-text work description and tags each record — roofing, HVAC, solar, fence,
+            plumbing — so filtering is a lookup, not a search, at render time.</p></div></li>
+          <li><span class="bn"></span><div>
+            <h3>Render per-subscriber digests</h3>
+            <p><code>run_nightly.py</code> renders one HTML digest per subscriber, filtered to
+            their trade and cities, staged in a dated outbox, every render logged with its lead
+            count and status.</p></div></li>
+          <li><span class="bn"></span><div>
+            <h3>Wire the send — behind the gate</h3>
+            <p><code>send_outbox.py</code> with <code>resend_transport.py</code> walks the outbox
+            and sends through Resend — but only after the gate check on the render log passes.
+            The gate was built with the send, not bolted on after.</p></div></li>
+        </ol>
+      </div>
+      <div class="stack-list">
+        <span>Python</span><span>ArcGIS REST</span><span>Socrata API</span>
+        <span>Accela / EnerGov exports</span><span>Keyword rules engine</span>
+        <span>HTML email digests</span><span>Resend</span>
+        <span>Scheduled jobs · 05:30 / 07:00</span><span>CSV run &amp; send logs</span>
+      </div>
+      <div class="why">
+        <span class="why-tag">The thinking</span>
+        <p>Feed verification came first because it's the cheapest place to learn the truth.
+        Every quirk discovered in <code>FEED-REPORT.md</code> — the retired dataset, the wrong
+        field names — would otherwise have become a production incident later, at 5:30 in the
+        morning, in front of subscribers. <strong>Verify the input before you build on it</strong>
+        is the whole lesson of this stage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 — THE DEPLOYMENT -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">4</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 4 · The Deployment</span>
+      <h2>Deployment was a plan, not an afterthought</h2>
+      <p class="step-lede">A demo runs when someone clicks. A deployment runs on a schedule,
+      with a gate between making the thing and sending the thing, and logs that prove each
+      half happened. This system was deployed as two timed stages with a checkpoint
+      between them.</p>
+
+      <div class="deploy-flow">
+        <div class="deploy-cell">
+          <div class="t"><em>05:30</em></div>
+          <h3>Pull + render</h3>
+          <p><code style="background:#1d2f52;border-color:#2c4066;color:#f2efe6;">pull_permits.py</code> and
+          <code style="background:#1d2f52;border-color:#2c4066;color:#f2efe6;">run_nightly.py</code> pull all
+          nine feeds, normalize, tag, and render every subscriber's digest into the dated outbox.
+          Each render is logged.</p>
+        </div>
+        <div class="deploy-arrow">→</div>
+        <div class="deploy-cell gate-cell">
+          <div class="t"><em>THE GATE</em></div>
+          <h3>Log check before anything sends</h3>
+          <p>The send reads the morning's render log first. Any error row for that date and the
+          send is blocked — subscribers get no email rather than a wrong one.</p>
+        </div>
+        <div class="deploy-arrow">→</div>
+        <div class="deploy-cell">
+          <div class="t"><em>07:00</em></div>
+          <h3>Send</h3>
+          <p><code style="background:#1d2f52;border-color:#2c4066;color:#f2efe6;">send_outbox.py</code> walks
+          the outbox and delivers through Resend. Every send is logged with its provider message
+          ID or the error.</p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:0;">
+        <div class="card">
+          <h3 style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;">Why two stages?</h3>
+          <p style="font-size:15px;color:var(--soft);">The 90-minute gap is the safety margin.
+          Rendering at 05:30 and sending at 07:00 means a bad night is discovered in the log
+          <strong style="color:var(--ink);">before</strong> it can become a bad email — and the
+          gate enforces that ordering mechanically, not by someone remembering to check.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;">Monitoring, built in</h3>
+          <p style="font-size:15px;color:var(--soft);">Two logs are the monitoring system:
+          <code>run-log.csv</code> (renders, lead counts, errors) and <code>send-log.csv</code>
+          (sends, message IDs, errors). Feed health is verified against the feeds themselves —
+          a feed's newest record date is the truth about whether it's alive, not its portal page.</p>
+        </div>
+      </div>
+
+      <div class="why">
+        <span class="why-tag">The thinking</span>
+        <p>"Deployed" here means three specific things: it runs <strong>on a schedule</strong>
+        with no human in the loop, every stage <strong>leaves evidence</strong> of what it did,
+        and the dangerous step — emailing customers — is <strong>gated</strong> by the evidence
+        of the step before it. If a system can't show its logs, it isn't deployed; it's demoed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5 — WATCH IT RUN -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">5</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 5 · Watch It Run</span>
+      <h2>Don't take the write-up's word for it — open the product</h2>
+      <p class="step-lede">Two live views of the running system. The interactive demo shows the
+      product the way its two audiences see it — the operator running the pipeline, and a
+      subscriber opening their inbox. The dashboard shows the latest production run, generated
+      from the pipeline's own logs.</p>
+
+      <div class="demo-links">
+        <a class="demo-cta" href="../crm-demo/index.html">
+          <span class="cta-tag">★ Centerpiece · Interactive Product Demo</span>
+          <h3>Open the interactive demo — operator view + a subscriber's inbox</h3>
+          <p>The system presented the way it's actually used, CRM-style: the operator side that
+          runs the nightly pipeline and watches feed health, and the subscriber side — the
+          digest a contractor opens at 7 AM, filtered to their trade and their cities. Both
+          views of the same product, tied together.</p>
+          <span class="go">Launch the interactive demo →</span>
+        </a>
+        <a class="demo-cta alt" href="../dashboard/dashboard.html">
+          <span class="cta-tag">Live Dashboard</span>
+          <h3>Live dashboard — latest production run</h3>
+          <p>The most recent night's pull, render, and send — counts, per-feed results, and
+          delivery status, read straight from the production data files and logs.</p>
+          <span class="go">Open the dashboard →</span>
+        </a>
+      </div>
+
+      <p class="step-lede" style="margin-bottom:16px;">And the two exhibits, exactly as the system
+      recorded them: the nightly run on the outage night, and the email the next morning's run
+      produced.</p>
+
+      <div class="watch-grid">
+        <div class="watch-panel">
+          <div class="wp-head"><span>The nightly run — as logged</span><span>Live output</span></div>
+          <div class="console"><span class="dim">2026-12-28 05:30 · pull_permits.py</span>
+[INGEST]  maricopa_county ... 570
+[INGEST]  tucson ............ 365
+[INGEST]  gilbert ........... 301
+[INGEST]  mesa .............. 286
+[INGEST]  peoria ............ 210
+[INGEST]  tempe ............. 182
+[INGEST]  scottsdale ........ 3
+[INGEST]  phoenix ........... <span class="bad">0 ⚠ OUTAGE</span>
+<span class="bad">[FAIL]    chandler ..... no public API</span>
+[NORMALIZE] 1,917 records → 14 fields
+<span class="dim">2026-12-29 · pull: 2,657 records</span>
+<span class="ok">[RENDER] 13 digests · 0 errors</span>
+<span class="gate">[GATE]   log clean → send authorized</span>
+<span class="ok">[SEND]   13/13 via Resend · 0 errors</span></div>
+        </div>
+        <div class="watch-panel">
+          <div class="wp-head"><span>What the subscriber opens — 07:00</span><span>Delivered</span></div>
+          <div class="digest">
+            <div class="digest-head">
+              <div class="from">From: <b>Lead Central</b> · To: a plumbing subscriber</div>
+              <div class="subj">Your morning permits — Plumbing</div>
+              <div class="meta">Tue, Dec 29, 2026 · 7:00 AM · From last night's pull of 2,657 permits, filtered to your trade and your cities</div>
+            </div>
+            <div class="digest-row">
+              <div><div class="city">Tempe</div><div class="addr">21 E Alameda Dr · 85282</div>
+              <div class="desc">RE-ROUTE OF MAIN SEWER LINE</div><div class="no">Permit BP262713</div></div>
+              <div class="val">$12,500</div>
+            </div>
+            <div class="digest-row">
+              <div><div class="city">Tucson</div><div class="addr">8531 E Shasta Dr</div>
+              <div class="desc">The natural gas yard line between the meter and the house has failed and will not hold pressure…</div><div class="no">Permit TC-RES-1226-06989</div></div>
+              <div class="val">$4,000</div>
+            </div>
+            <div class="digest-row">
+              <div><div class="city">Tucson</div><div class="addr">9855 E Irvington Rd Unit 196</div>
+              <div class="desc">Replace water heater with new 30-gallon gas water heater (Bradford White)</div><div class="no">Permit TC-RES-1226-06982</div></div>
+              <div class="val">$2,034</div>
+            </div>
+            <div class="digest-row">
+              <div><div class="city">Tucson</div><div class="addr">3639 E Flower St</div>
+              <div class="desc">Water heater replacement</div><div class="no">Permit TC-RES-1226-06669</div></div>
+              <div class="val">$150</div>
+            </div>
+            <div class="digest-row">
+              <div><div class="city">Maricopa County</div><div class="addr">41613 N River Bend Rd · 85086</div>
+              <div class="desc">Install Water Softener</div><div class="no">Permit BLDR2609193</div></div>
+              <div class="val">—<small>value not published</small></div>
+            </div>
+            <div class="digest-foot">Rows verbatim from the Dec 29 dataset (permits-2026-12-29.json):
+            2,657 permits pulled, 219 tagged plumbing before city filtering. Unpublished values are
+            shown as unpublished — never filled in.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why">
+        <span class="why-tag">The thinking</span>
+        <p>A case study can describe a system; it can't make you believe one. That's why this step
+        is links and exhibits instead of adjectives: the <strong>interactive demo</strong> for how
+        the product feels from both chairs, the <strong>dashboard</strong> for what it did last
+        night, and the <strong>raw exhibits</strong> for anyone who wants to check the claims
+        against the records themselves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6 — WHAT PRODUCTION TAUGHT -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">6</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 6 · What Production Taught</span>
+      <h2>The night Phoenix went dark</h2>
+      <p class="step-lede">Phoenix is normally the largest feed in the system — 939 permits in the
+      30-day window when the feed was verified. Here is its record count across four consecutive
+      nightly pulls, counted directly from the production data files:</p>
+
+      <div class="nights">
+        <div class="night"><div class="d">Dec 26 pull</div><div class="n">689</div><div class="s">Phoenix permits in the night's dataset</div></div>
+        <div class="night"><div class="d">Dec 27 pull</div><div class="n">689</div><div class="s">Normal — the feed delivering as expected</div></div>
+        <div class="night zero"><div class="d">Dec 28 pull</div><div class="n">0</div><div class="s">Zero records returned. Nothing hidden, nothing back-filled</div></div>
+        <div class="night"><div class="d">Dec 29 pull</div><div class="n">723</div><div class="s">Feed back — and delivery ran 13/13, zero errors</div></div>
+      </div>
+
+      <div class="pm">
+        <div><h3>What happened</h3>
+          <p>On the Dec 28 pull, the Phoenix feed returned <strong>zero records</strong>. The
+          counts above are the whole evidence, and they're stated without a cause — the files
+          prove the zero and the recovery, not the reason, so no reason is claimed.</p></div>
+        <div><h3>What the system did</h3>
+          <p>Per-feed isolation contained it: the other seven live feeds still delivered
+          <strong>1,917 permits</strong> that night. The zero was visible in the data itself and
+          was <strong>reported in the morning summary as a Phoenix feed outage</strong> — not
+          smoothed over, not presented as a slow night in Phoenix.</p></div>
+        <div><h3>Impact</h3>
+          <p>One source missing from one night's dataset. No digest was blocked, and no stale
+          records were substituted to make the night look normal. The next night the feed
+          returned 723 permits and the pipeline delivered in full.</p></div>
+        <div><h3>Why it matters</h3>
+          <p>This is R5 working as designed. A data product whose inputs are other people's
+          government servers fails in public, on a schedule. The engineering answer is
+          isolation, logging, and refusing to ship a digest the logs say is broken.</p></div>
+        <div class="rule-cell"><h3>The rule that came out of it</h3>
+          <p>Read a layer's real field list before writing the query, and treat a feed's newest
+          record date — not its portal page — as the truth about whether it is alive.
+          <strong>A feed's silence is a defect to surface, never a zero to ship quietly.</strong></p></div>
+      </div>
+
+      <div class="why">
+        <span class="why-tag">The thinking</span>
+        <p>The tempting responses to a zero are all dishonest: back-fill yesterday's records,
+        average it away, say nothing and hope nobody checks. Each one trades a small embarrassment
+        for the only asset this product has — subscribers believing the numbers. The system was
+        built so the honest response is also the automatic one: <strong>isolate it, log it,
+        report it as what it is.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7 — THE RESULTS -->
+  <section class="step-sec">
+    <div class="rail"><div class="node">7</div></div>
+    <div class="step-body">
+      <span class="step-tag">Step 7 · The Results</span>
+      <h2>The verified ledger</h2>
+      <p class="step-lede">Every figure below is taken from the pipeline's own data files and
+      logs — paths given so any reader can check them. Nothing here is estimated.</p>
+
+      <table class="ledger">
+        <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+        <tr><td class="metric">Nightly pull — Dec 28, 2026</td><td class="value">1,917 permits</td>
+          <td class="src">permit-central-az/data/permits-2026-12-28.json (counted)</td></tr>
+        <tr><td class="metric">Same pull, per feed</td><td class="value">Maricopa 570 · Tucson 365 · Gilbert 301 · Mesa 286 · Peoria 210 · Tempe 182 · Scottsdale 3 · Phoenix 0</td>
+          <td class="src">same file, source field</td></tr>
+        <tr><td class="metric">Neighbouring nights</td><td class="value">Dec 26: 2,242 · Dec 27: 2,608 · Dec 29: 2,657</td>
+          <td class="src">data/permits-2026-12-2{6,7,9}.json (counted)</td></tr>
+        <tr><td class="metric">Subscribers</td><td class="value">13 contractor businesses — all on “sample” status</td>
+          <td class="src">build/automation/subscribers.json</td></tr>
+        <tr><td class="metric">Dec 29 render</td><td class="value">13 digests rendered · 0 errors</td>
+          <td class="src">build/automation/run-log.csv</td></tr>
+        <tr><td class="metric">Dec 29 send</td><td class="value">13 sent · 13 provider message IDs · 0 errors</td>
+          <td class="src">build/automation/send-log.csv</td></tr>
+        <tr><td class="metric">Second state — Hartford, CT</td><td class="value">37,794 records · 281 issued Dec 2026 · ≈275/month</td>
+          <td class="src">permit-central-ct/CT-EXPANSION-PLAN.md — verified by direct API query, Dec 28, 2026</td></tr>
+        <tr><td class="metric">Public site</td><td class="value">leadcentralaz.com — HTTPS 200</td>
+          <td class="src">live check, Dec 29, 2026</td></tr>
+      </table>
+
+      <div class="why">
+        <span class="why-tag">The thinking — the second state</span>
+        <p>Hartford was the portability test. Connecticut has no state permit database and no
+        counties — 169 towns on their own software — and exactly one city publishing a free
+        programmatic feed: Hartford, whose Accela permits sync nightly to a public ArcGIS
+        FeatureServer under a CC0 licence. Because the architecture was built source-agnostic,
+        Hartford was <strong>one new adapter function and a field map</strong> — same schema,
+        same tagging engine, same renderer, same transport. The limits are stated just as
+        plainly: Hartford publishes no contractor or applicant names, and the portal-only towns
+        nearby are documented as blockers in the plan — not promised as features.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="step-sec last">
+    <div class="rail"><div class="node finish">✓</div></div>
+    <div class="step-body">
+      <span class="step-tag">The Close</span>
+      <h2>What this proves — and what comes next</h2>
+      <p class="step-lede">The short version of the whole walkthrough: <strong>integration was the
+      product, and failure handling was the proof.</strong> Eight incompatible government systems
+      were made to behave like one dataset; the system runs on a schedule, logs everything it
+      does, gates its own output, and reports its own outages. That is the working pattern I
+      bring to a customer's environment as a forward deployed engineer: verify the inputs,
+      design for the failure, deploy with evidence, and write the limits down where everyone
+      can see them.</p>
+
+      <div class="card" style="padding-top:8px;padding-bottom:8px;margin-bottom:16px;">
+        <ul class="next-list">
+          <li><strong>Put Hartford on the same nightly schedule.</strong> The feed is verified and
+          the adapter pattern is proven; the expansion plan is written. The digest sells the job —
+          address, scope, value — on the same 05:30 / 07:00 rhythm.</li>
+          <li><strong>Keep the blockers documented, not promised.</strong> Portal-only towns stay
+          on the blocker list until one of them publishes an API. When one does, it's one more
+          adapter — the architecture is already waiting for it.</li>
+          <li><strong>Hold the honesty standard as it scales.</strong> Every new feed gets the same
+          treatment: verified against its own metadata, isolated, logged, and fail-loud where
+          there's no real source. The standard is the product as much as the data is.</li>
+        </ul>
+      </div>
+
+      <h3 style="font-size:19px;font-weight:800;letter-spacing:-.01em;margin:26px 0 6px;">The same work, in résumé language</h3>
+      <p class="step-lede" style="margin-bottom:14px;">For the skim — ownership, scale, and a measurable outcome in every line.</p>
+      <div class="card" style="padding-top:10px;padding-bottom:10px;">
+        <ul class="bullets">
+          <li><span class="verb">Built &amp; operate</span><strong>a production data pipeline</strong>
+          integrating 9 municipal permit feeds (ArcGIS, Socrata, Accela, EnerGov) into a single
+          14-field schema — 1,900–2,700 records nightly, delivered as filtered digests to 13
+          contractor subscribers.</li>
+          <li><span class="verb">Engineered</span><strong>per-feed failure isolation and run
+          logging</strong> so a single source outage degrades the dataset instead of breaking
+          delivery: when the largest feed (Phoenix) returned zero on Dec 28, the run still shipped
+          1,917 records and reported the outage in the morning summary.</li>
+          <li><span class="verb">Implemented</span><strong>a gated delivery stage</strong> — the
+          07:00 send reads the render log and refuses to ship on any error row; Dec 29 run
+          delivered 13/13 digests with provider-confirmed message IDs and zero errors.</li>
+          <li><span class="verb">Designed</span><strong>a fail-loud adapter pattern</strong> for a
+          source with no public API (Chandler), so missing data surfaces as an explicit error
+          instead of a silent zero — the same honesty standard applied across all nine sources.</li>
+          <li><span class="verb">Ported</span><strong>the architecture to a second state</strong>
+          (Hartford, CT — 37,794 records on a CC0 ArcGIS feed) with a single new adapter function,
+          proving the schema, tagging engine, and delivery stages are source-agnostic.</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;">The limits, stated</h3>
+          <p style="font-size:14.5px;color:var(--soft);">Subscribers are 13 contractor businesses,
+          all on “sample” status. Two feeds publish no contractor names. Portal-only towns are
+          documented blockers. None of that is buried — a forward deployed engineer who hides the
+          seams will eventually be found out by them, so they're written down instead.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;">Links &amp; source files</h3>
+          <ul class="links-list">
+            <li><b>Live product</b><a href="https://leadcentralaz.com">leadcentralaz.com</a> — HTTPS 200, checked Dec 29, 2026</li>
+            <li><b>Interactive demo</b><a href="../crm-demo/index.html">Operator view + subscriber inbox</a> — the product, both sides</li>
+            <li><b>Live dashboard</b><a href="../dashboard/dashboard.html">Latest production run</a> — from the pipeline's own logs</li>
+            <li><b>Full written case study</b><span class="mono">CASE-STUDY.md</span> — this package</li>
+            <li><b>Production code</b><span class="mono">permit-central-az/pull_permits.py · build/automation/run_nightly.py · send_outbox.py</span></li>
+            <li><b>Production logs</b><span class="mono">build/automation/run-log.csv · send-log.csv</span></li>
+            <li><b>Second-state plan</b><span class="mono">permit-central-ct/CT-EXPANSION-PLAN.md</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /spine -->
+
+  <footer>
+    <span><b>Emmanuel Nanadoum</b> · Blair Digital Studios</span>
+    <span>Forward Deployed Engineering · December 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Central — Live Operations Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b1120; color: #cfd6e6;
+    font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+    line-height: 1.5; padding: 28px 18px 48px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  header.top {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    justify-content: space-between; border-bottom: 1px solid #22304f;
+    padding-bottom: 18px; margin-bottom: 8px;
+  }
+  .brand { font-size: 13px; letter-spacing: .22em; color: #8fa0c4; text-transform: uppercase; }
+  h1 { font-size: clamp(26px, 4.5vw, 40px); color: #ffffff; line-height: 1.12; margin-top: 4px; }
+  h1 .gold { color: #f0c169; }
+  .status-pill {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid;
+    white-space: nowrap;
+  }
+  .status-pill.ok { color: #4cc38a; border-color: #1e7a46; background: rgba(30,122,70,.14); }
+  .status-pill.bad { color: #ff8a7d; border-color: #b3372a; background: rgba(179,55,42,.16); }
+  .asof { color: #8fa0c4; font-size: 14px; margin: 10px 0 22px; }
+  .asof strong { color: #cfd6e6; }
+  .alert {
+    border: 1px solid #b3372a; background: rgba(179,55,42,.13); color: #f3c1bb;
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 22px; font-size: 15px;
+  }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 26px;
+  }
+  .kpi {
+    background: #111c33; border: 1px solid #22304f; border-radius: 12px; padding: 16px;
+  }
+  .kpi .num { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.1; }
+  .kpi .num.gold { color: #f0c169; } .kpi .num.bad { color: #ff8a7d; }
+  .kpi .lbl { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #8fa0c4; margin-top: 6px; }
+  section {
+    background: #0e1730; border: 1px solid #22304f; border-radius: 14px;
+    padding: 22px; margin-bottom: 22px;
+  }
+  h2 {
+    font-size: 13px; letter-spacing: .2em; text-transform: uppercase;
+    color: #f0c169; margin-bottom: 16px;
+  }
+  h2 .sub { color: #8fa0c4; letter-spacing: .02em; text-transform: none; font-size: 13px; margin-left: 8px; }
+  .feeds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+  .feed-main { display: flex; justify-content: space-between; align-items: baseline; }
+  .feed-name { font-weight: 600; color: #fff; font-size: 16px; }
+  .feed-count { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; color: #cfd6e6; }
+  .bar { height: 6px; background: #1a2745; border-radius: 3px; margin: 7px 0; overflow: hidden; }
+  .bar-fill { height: 100%; background: #f0c169; border-radius: 3px; }
+  .bar-fill.bad { background: #b3372a; }
+  .feed-meta { display: flex; gap: 10px; align-items: center; }
+  .chip {
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px;
+    padding: 2px 8px; border-radius: 999px; border: 1px solid #2c3a5c; color: #8fa0c4;
+  }
+  .chip.ok { color: #4cc38a; border-color: #1e7a46; }
+  .chip.bad { color: #ff8a7d; border-color: #b3372a; }
+  .share { font-size: 12.5px; color: #8fa0c4; }
+  .fnote { font-size: 12.5px; color: #8fa0c4; margin-top: 5px; }
+  .legend { display: flex; gap: 20px; font-size: 13px; color: #8fa0c4; margin-top: 10px; flex-wrap: wrap; }
+  .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .stat-line { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed #22304f; font-size: 15px; }
+  .stat-line:last-child { border-bottom: none; }
+  .stat-line .v { font-family: ui-monospace, Menlo, Consolas, monospace; color: #fff; }
+  .stat-line .v.bad { color: #ff8a7d; }
+  .rec { border-bottom: 1px solid #22304f; padding: 13px 0; }
+  .rec:last-child { border-bottom: none; }
+  .rec-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .rec-city { font-weight: 700; color: #f0c169; letter-spacing: .06em; text-transform: uppercase; font-size: 12.5px; }
+  .rec-val { font-family: ui-monospace, Menlo, Consolas, monospace; color: #fff; font-size: 15px; }
+  .rec-addr { color: #fff; font-weight: 600; margin-top: 2px; }
+  .rec-desc { color: #aeb9d4; font-size: 14.5px; }
+  .rec-meta { color: #8fa0c4; font-size: 12.5px; margin-top: 3px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .hart { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+  .hart .bignum { font-size: 46px; font-weight: 800; color: #fff; line-height: 1; }
+  .hart .bignum small { display: block; font-size: 12px; letter-spacing: .14em; color: #8fa0c4; text-transform: uppercase; margin-top: 8px; font-weight: 600; }
+  .hart p { flex: 1 1 320px; color: #aeb9d4; font-size: 15px; }
+  footer { color: #67779e; font-size: 12.5px; line-height: 1.7; border-top: 1px solid #22304f; padding-top: 16px; }
+  footer .mono { color: #8fa0c4; }
+  @media (max-width: 700px) {
+    .feeds, .split { grid-template-columns: 1fr; }
+    body { padding: 20px 12px 40px; }
+    section { padding: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="brand">Lead Central · Permit Central</div>
+      <h1>Live Operations <span class="gold">Dashboard</span></h1>
+    </div>
+    <div class="status-pill ok">● ALL FEEDS REPORTING</div>
+  </header>
+  <p class="asof">Data as of <strong>December 29, 2026</strong> — generated from production logs.
+  Nightly cycle: pull + render <strong>05:30</strong>, send <strong>07:00</strong> (America/Phoenix).
+  Last send activity 13:56 UTC.</p>
+
+  
+
+  <div class="kpis">
+    <div class="kpi"><div class="num gold">2,657</div><div class="lbl">Permits pulled tonight</div></div>
+    <div class="kpi"><div class="num">8/8</div><div class="lbl">Live feeds reporting</div></div>
+    <div class="kpi"><div class="num">13</div><div class="lbl">Digests rendered</div></div>
+    <div class="kpi"><div class="num">13</div><div class="lbl">Digests sent</div></div>
+    <div class="kpi"><div class="num ">0</div><div class="lbl">Send errors</div></div>
+    <div class="kpi"><div class="num ">723</div><div class="lbl">Phoenix records</div></div>
+  </div>
+
+  <section>
+    <h2>Feeds tonight <span class="sub">— every city the pipeline pulls, with its real count</span></h2>
+    <div class="feeds">
+      
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Phoenix</span>
+            <span class="feed-count">723</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:27.2%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">27.2% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Maricopa County</span>
+            <span class="feed-count">570</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:21.5%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">21.5% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Tucson</span>
+            <span class="feed-count">378</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:14.2%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">14.2% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Gilbert</span>
+            <span class="feed-count">301</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:11.3%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">11.3% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Mesa</span>
+            <span class="feed-count">283</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:10.7%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">10.7% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Peoria</span>
+            <span class="feed-count">214</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:8.1%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">8.1% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Tempe</span>
+            <span class="feed-count">182</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:6.8%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">6.8% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Scottsdale</span>
+            <span class="feed-count">6</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:0.2%"></div></div>
+          <div class="feed-meta"><span class="chip ok">REPORTING</span><span class="share">0.2% of tonight</span></div>
+          
+        </div>
+        <div class="feed">
+          <div class="feed-main">
+            <span class="feed-name">Chandler</span>
+            <span class="feed-count">0</span>
+          </div>
+          <div class="bar"><div class="bar-fill " style="width:0.0%"></div></div>
+          <div class="feed-meta"><span class="chip mute">NO PUBLIC API</span><span class="share">0.0% of tonight</span></div>
+          <div class="fnote">Adapter fails loudly by design — the city publishes no working permit API.</div>
+        </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Four-night trend <span class="sub">— total permits vs. Phoenix, from the nightly files</span></h2>
+    <svg viewBox="0 0 720 250" role="img" aria-label="Four-night permit trend" style="width:100%;height:auto;display:block"><line x1="8" y1="216" x2="712" y2="216" stroke="#2c3a5c" stroke-width="1"/><rect x="39" y="52" width="53" height="164" rx="3" fill="#f0c169"/><rect x="100" y="166" width="53" height="50" rx="3" fill="#cfd6e6"/><text x="66" y="46" fill="#f0c169" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">2,242</text><text x="126" y="160" fill="#cfd6e6" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">689</text><text x="96" y="236" fill="#8fa0c4" font-size="12.5" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">Dec 26</text><rect x="215" y="26" width="53" height="190" rx="3" fill="#f0c169"/><rect x="276" y="166" width="53" height="50" rx="3" fill="#cfd6e6"/><text x="242" y="20" fill="#f0c169" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">2,608</text><text x="302" y="160" fill="#cfd6e6" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">689</text><text x="272" y="236" fill="#8fa0c4" font-size="12.5" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">Dec 27</text><rect x="391" y="76" width="53" height="140" rx="3" fill="#f0c169"/><rect x="452" y="214" width="53" height="2" rx="3" fill="#b3372a"/><text x="418" y="70" fill="#f0c169" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">1,917</text><text x="478" y="208" fill="#b3372a" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">0</text><text x="448" y="236" fill="#8fa0c4" font-size="12.5" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">Dec 28</text><text x="448" y="250" fill="#e0655a" font-size="11" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle"></text><rect x="567" y="22" width="53" height="194" rx="3" fill="#f0c169"/><rect x="628" y="163" width="53" height="53" rx="3" fill="#cfd6e6"/><text x="594" y="16" fill="#f0c169" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">2,657</text><text x="654" y="157" fill="#cfd6e6" font-size="13" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">723</text><text x="624" y="236" fill="#8fa0c4" font-size="12.5" font-family="ui-monospace,Menlo,Consolas,monospace" text-anchor="middle">Dec 29</text></svg>
+    <div class="legend">
+      <span><span class="swatch" style="background:#f0c169"></span>Total permits</span>
+      <span><span class="swatch" style="background:#cfd6e6"></span>Phoenix</span>
+      <span><span class="swatch" style="background:#b3372a"></span>Phoenix at zero = feed outage</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Render &amp; send <span class="sub">— tonight, from the automation logs</span></h2>
+    <div class="split">
+      <div>
+        <div class="stat-line"><span>Digests rendered</span><span class="v">13</span></div>
+        <div class="stat-line"><span>Subscribers with no matching leads</span><span class="v">0</span></div>
+        <div class="stat-line"><span>Leads placed into digests</span><span class="v">42</span></div>
+        <div class="stat-line"><span>Render errors</span><span class="v ">0</span></div>
+      </div>
+      <div>
+        <div class="stat-line"><span>Digests sent</span><span class="v">13</span></div>
+        <div class="stat-line"><span>Send errors</span><span class="v ">0</span></div>
+        <div class="stat-line"><span>Skipped (no recipient)</span><span class="v">0</span></div>
+        <div class="stat-line"><span>Last send (UTC)</span><span class="v">13:56 UTC</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tonight's digest — sample records <span class="sub">— verbatim from the December 29, 2026 pull, highest stated value first</span></h2>
+    
+        <div class="rec">
+          <div class="rec-top"><span class="rec-city">Mesa</span>
+          <span class="rec-val">$47,118,811</span></div>
+          <div class="rec-addr">4025 S BINARY</div>
+          <div class="rec-desc">Group A, B, and S-1 occupancies. Type III-B construction. 202,695 SF. Occupancy load 1,053. Existing warehouse buildi…</div>
+          <div class="rec-meta">Tenant Improvement (Interior Only) · Permit PMT26-19167 · Issued 2026-12-17</div>
+        </div>
+        <div class="rec">
+          <div class="rec-top"><span class="rec-city">Tucson</span>
+          <span class="rec-val">$15,000,000</span></div>
+          <div class="rec-addr">1635 N CRAYCROFT RD</div>
+          <div class="rec-desc">[MAIN PERMIT - ALL FEES ASSOCIATED WITH THE PERMITS FOR THIS PROJECT ARE ON THIS PERMIT]  New resident clubhouse buil…</div>
+          <div class="rec-meta">Commercial Building · Permit TC-COM-0626-00972 · Issued 2026-12-24</div>
+        </div>
+        <div class="rec">
+          <div class="rec-top"><span class="rec-city">Tempe</span>
+          <span class="rec-val">$9,440,308</span></div>
+          <div class="rec-addr">1851 W 14TH ST</div>
+          <div class="rec-desc">BLDG A - NEW COLD DARK SHELL SPECULATIVE INDUSTRIAL BUILDING</div>
+          <div class="rec-meta">Building Permit · Permit BP261186 · Issued 2026-12-10</div>
+        </div>
+        <div class="rec">
+          <div class="rec-top"><span class="rec-city">Tempe</span>
+          <span class="rec-val">$8,618,102</span></div>
+          <div class="rec-addr">1401 S 52ND ST</div>
+          <div class="rec-desc">BLDG B - NEW COLD DARK SHELL SPECULATIVE INDUSTRIAL BUILDING</div>
+          <div class="rec-meta">Building Permit · Permit BP261185 · Issued 2026-12-10</div>
+        </div>
+        <div class="rec">
+          <div class="rec-top"><span class="rec-city">Gilbert</span>
+          <span class="rec-val">$8,015,042</span></div>
+          <div class="rec-addr">455 E BASELINE RD</div>
+          <div class="rec-desc">VJ Baseline</div>
+          <div class="rec-meta">Commercial Building · Permit COMM-2026-00254 · Issued 2026-11-30</div>
+        </div>
+  </section>
+
+  <section>
+    <h2>Next market — Hartford, Connecticut <span class="sub">— Phase 1 expansion, same pipeline</span></h2>
+    <div class="hart">
+      <div class="bignum">37,794<small>Permit records in the live feed</small></div>
+      <p>The City of Hartford publishes its Accela permits to a public ArcGIS feed (CC0),
+      synced nightly — the same adapter shape as the Arizona feeds. <strong style="color:#fff">281 permits
+      were issued in December 2026 alone</strong> (≈275/month). The Hartford adapter is the
+      next build: one new <span class="mono">pull_hartford()</span> against the existing engine, and this
+      dashboard gains a ninth reporting feed. Figures verified against the live feed,
+      2026-12-28, in the CT expansion plan.</p>
+    </div>
+  </section>
+
+  <footer>
+    Sources — every figure on this page was computed at generation time from:
+    <span class="mono">permit-central-az/data/permits-2026-12-29.json</span> (tonight),
+    the three prior nightly files (trend),
+    <span class="mono">permit-central-az/build/automation/run-log.csv</span> and
+    <span class="mono">send-log.csv</span> (render/send),
+    <span class="mono">permit-central-az/pull_permits.py</span> (feed registry), and
+    <span class="mono">permit-central-ct/CT-EXPANSION-PLAN.md</span> (Hartford).
+    Regenerate after any nightly run: <span class="mono">python3 build_dashboard.py</span>
+  </footer>
+
+</div>
+</body>
+</html>
