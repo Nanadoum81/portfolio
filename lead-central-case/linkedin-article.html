@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Phoenix Went Dark — LinkedIn Article Draft</title>
+<style>
+  :root{--ink:#0e0f11;--panel:#16181c;--line:#26292f;--text:#e8e6e1;--muted:#9a978f;--gold:#c9a227}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+  .kicker{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:700}
+  .status{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px 14px;margin:18px 0 28px}
+  h2{font-size:21px;margin:34px 0 10px;line-height:1.3}
+  p{margin:0 0 14px;font-size:17px}
+  ol,ul{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:6px;font-size:17px}
+  .stage{margin:0 0 10px;font-size:17px}
+  .stage b{color:var(--gold);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.12em}
+  a{color:var(--gold);word-break:break-all}
+  .tags{color:var(--muted);font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;margin-top:28px}
+  @media (max-width:480px){h1{font-size:26px}p,li,.stage{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">LinkedIn Article — Draft for Emmanuel's Approval</p>
+  <h1>The Night Phoenix Went Dark — and What My System Did About It</h1>
+  <div class="status">STATUS: DRAFT ONLY — not posted. Every figure is a count from the pipeline's own data files and logs.</div>
+
+  <p>I build and operate a production data pipeline called Lead Central. Here is exactly what it does, how it was built, step by step — including the night its biggest feed returned zero records.</p>
+
+  <h2>Step 0 — The problem</h2>
+  <p>Contractors find work the slow way: word of mouth, lead marketplaces that resell the same lead to five competitors, or driving past job sites. Meanwhile, every city publishes the single best signal of upcoming trade work — issued building permits, with the address, the scope of work, and often the job value — as public open data.</p>
+  <p>The signal is real but unusable in raw form. Each municipality publishes on a different platform — ArcGIS, Socrata, Accela, EnerGov — with a different schema, different field names, different date formats, and different failure modes.</p>
+
+  <h2>Step 1 — The thinking, before any code</h2>
+  <p>Six requirements, set before a line was written:</p>
+  <ol>
+    <li>It runs every morning, unattended. No human in the loop.</li>
+    <li>Eight incompatible feeds come out as one dataset.</li>
+    <li>Each contractor sees only their trade and their cities.</li>
+    <li>The system never ships wrong numbers — a feed's filler values (like $0 valuations) become nulls, never facts.</li>
+    <li>A silent failure is a defect, not a surprise.</li>
+    <li>Every claim gets proven from a log, not asserted.</li>
+  </ol>
+
+  <h2>Step 2 — The architecture</h2>
+  <p>Nine adapters, six stages:</p>
+  <p class="stage"><b>INGEST</b> — 8 live municipal feeds, one adapter per source. Each adapter knows its feed's real field names, date quirks, and status vocabulary. A ninth adapter, for a city with no public permit API at all, is built to fail loudly on every run instead of silently returning zero.</p>
+  <p class="stage"><b>NORMALIZE</b> — every record mapped into one 14-field schema: address, ZIP, issue date, permit type, work description, estimated value, applicant, contractor, permit number, coordinates, city, source.</p>
+  <p class="stage"><b>TAG</b> — a keyword rules engine reads the permit type and the free-text work description and tags each record with its trades — roofing, HVAC, solar, fence, plumbing. Every record carries its source permit number as its identity, so a permit can never appear twice in a digest.</p>
+  <p class="stage"><b>RENDER</b> — one HTML digest per subscriber, filtered to their trade and their cities, staged in a dated outbox. Every render is logged with its lead count.</p>
+  <p class="stage"><b>DELIVER</b> — the morning send walks the outbox and sends through Resend. Every send is logged with the provider message ID or the error. Delivery is proven from the log, not assumed.</p>
+  <p class="stage"><b>MONITOR</b> — a failed render blocks the send. If the morning's run log contains an error row, the send does not go out for that date.</p>
+
+  <h2>Step 3 — The build, in the order it happened</h2>
+  <p>Feeds were verified before adapters were written — against the feeds themselves, not portal pages. That stage caught a retired city dataset still being published as if live, and two feeds that looked broken but were probe errors on my side (wrong field names in the first queries). The rule that came out of it: read the layer's real field list before writing the query, and treat a feed's newest record date — not its marketing page — as the truth about whether it is alive.</p>
+  <p>Then: one adapter per feed → the 14-field schema → the trade-tagging engine → the digest renderer → the gated send.</p>
+
+  <h2>Step 4 — The deployment</h2>
+  <p>05:30 — nightly pull and render. 07:00 — the send. Two stages on purpose: the render produces a log the send can check, so a broken night stops at the gate instead of reaching a customer's inbox. Two logs — run log and send log — are the QA system.</p>
+
+  <h2>Step 5 — Watch it run</h2>
+  <p>The full case study walks the same steps with the live evidence, and the demo is clickable — the operator side (runs, feeds, subscribers) and the subscriber side (the actual digest in their inbox, the lead file they download):</p>
+  <p>Case study: <a href="https://nanadoum81.github.io/portfolio/lead-central-case/formats/c-package-v2.html">https://nanadoum81.github.io/portfolio/lead-central-case/formats/c-package-v2.html</a><br>
+  Interactive demo: <a href="https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html">https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html</a></p>
+
+  <h2>Step 6 — What production taught: the night Phoenix went dark</h2>
+  <p>December 28. Phoenix — normally the largest feed in the system — returned zero records. 689 permits the night before. 689 the night before that. Zero.</p>
+  <p>Nothing in the run hid it:</p>
+  <ul>
+    <li>The pull is isolated per feed, so the other seven feeds still delivered — 1,917 permits that night.</li>
+    <li>The zero stayed visible in the data. No back-filling, no smoothing.</li>
+    <li>The send gate held the Phoenix digests. The system never mails an empty digest, so those subscribers got an honest "no leads" instead of a fake one.</li>
+    <li>The next morning Phoenix was back at 723, the pull totaled 2,657 permits, and 13 of 13 digests went out with zero errors — each one proven by a provider message ID in the log.</li>
+  </ul>
+  <p>I am not claiming why Phoenix went dark. The files prove the zero and the recovery, and that the system behaved correctly through both. That behaviour was the design.</p>
+
+  <h2>Step 7 — The results, and the honest limits</h2>
+  <ul>
+    <li>13 contractor businesses receive the digest (currently on sample status — stated plainly, because the point of this case is proof, not polish).</li>
+    <li>Latest verified run: 13 digests rendered, 13 sent, 0 errors, 42 leads.</li>
+    <li>The same architecture now runs against a second state: Hartford, CT — 37,794 permit records on a public feed, 281 issued in December 2026, and the expansion cost exactly one new adapter function.</li>
+    <li>The limits are documented, not hidden: the Hartford and Phoenix feeds publish no contractor names (the digest sells the job — address, scope, value — not who already won it), and several Connecticut towns run portal-only systems with no API. Those are written down as blockers, not promised as features.</li>
+  </ul>
+
+  <p>Integration was the product. Failure handling was the proof.</p>
+  <p>If you're hiring forward deployed engineers who ship and operate real systems, I'd like to talk. And if you run a business sitting on messy public or partner data that should be working for you every morning — I'd like to talk to you too.</p>
+
+  <p class="tags">#ForwardDeployedEngineering #DataEngineering #AIImplementation</p>
+</div>
+</body>
+</html>
