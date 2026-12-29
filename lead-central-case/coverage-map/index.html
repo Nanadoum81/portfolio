@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Central — National Coverage Map</title>
+<style>
+  :root{
+    --ink:#0a0d12; --panel:#12161f; --panel2:#171c28; --line:#262d3d;
+    --text:#e9e7de; --muted:#9aa3b2; --gold:#d9a441; --gold-ink:#171106;
+    --live:#e3b341; --ranked:#12805f; --partial:#5c4718; --nofeed:#472227; --unmapped:#1b202a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--ink); color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1180px; margin:0 auto; padding:28px 18px 40px;}
+  header h1{font-size:clamp(24px,4vw,38px); letter-spacing:.5px; font-weight:800;}
+  header h1 .gold{color:var(--gold);}
+  header p.sub{color:var(--muted); margin-top:8px; font-size:clamp(13px,2vw,16px); line-height:1.5;}
+  header p.sub b{color:var(--text);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px;}
+  .chip{background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:7px 13px; font-size:13px; color:var(--muted);}
+  .chip b{color:var(--gold); font-size:14px;}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 18px; margin:16px 0 20px; font-size:13px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:7px;}
+  .sw{width:16px; height:16px; border-radius:4px; border:1px solid var(--line); display:inline-block;}
+  .sw.live{background:var(--live);} .sw.ranked{background:var(--ranked);}
+  .sw.partial{background:var(--partial);} .sw.nofeed{background:var(--nofeed);}
+  .sw.unmapped{background:var(--unmapped);}
+  .map-scroll{overflow-x:auto; padding-bottom:6px;}
+  .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:5px; min-width:620px;}
+  .tile{appearance:none; border:1px solid var(--line); border-radius:8px; cursor:pointer;
+    min-height:48px; font:inherit; font-weight:700; font-size:14px; letter-spacing:.5px;
+    display:flex; align-items:center; justify-content:center; color:var(--text);
+    transition:transform .08s ease, outline-color .08s ease;}
+  .tile:hover{transform:translateY(-1px);}
+  .tile:focus-visible{outline:2px solid var(--gold); outline-offset:1px;}
+  .tile.sel{outline:2px solid var(--gold); outline-offset:1px;}
+  .tile.live{background:linear-gradient(160deg,#f0c35c,var(--live)); color:var(--gold-ink); border-color:#8a6a1d;}
+  .tile.ranked{background:var(--ranked); color:#eafff5;}
+  .tile.partial{background:var(--partial); color:#f2ddab;}
+  .tile.nofeed{background:var(--nofeed); color:#e3b3b9;}
+  .tile.unmapped{background:var(--unmapped); color:#77808f;}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:22px; margin-top:22px;}
+  .panel .status{display:inline-block; font-size:11px; font-weight:800; letter-spacing:1.2px;
+    padding:5px 10px; border-radius:999px; text-transform:uppercase; margin-bottom:10px;}
+  .st-live{background:var(--live); color:var(--gold-ink);}
+  .st-ranked{background:var(--ranked); color:#eafff5;}
+  .st-partial{background:var(--partial); color:#f2ddab;}
+  .st-nofeed{background:var(--nofeed); color:#e3b3b9;}
+  .st-unmapped{background:var(--unmapped); color:#9aa3b2;}
+  .panel h2{font-size:clamp(20px,3vw,27px); font-weight:800;}
+  .panel h2 .rank{color:var(--gold); font-size:.62em; font-weight:700; letter-spacing:.5px; display:block; margin-top:4px;}
+  .rows{margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:0 28px;}
+  .row{padding:10px 0; border-top:1px solid var(--line);}
+  .row .k{font-size:11px; letter-spacing:1.1px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .row .v{font-size:15px; line-height:1.45;}
+  .note{margin-top:16px; color:var(--muted); font-size:14px; line-height:1.6; border-top:1px solid var(--line); padding-top:14px;}
+  .note b{color:var(--text);}
+  footer{margin-top:30px; padding-top:16px; border-top:1px solid var(--line);
+    color:var(--muted); font-size:13px; text-align:center; line-height:1.6;}
+  @media (max-width:640px){
+    .rows{grid-template-columns:1fr;}
+    .grid{min-width:560px;}
+    .tile{min-height:44px; font-size:13px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Lead Central — <span class="gold">National Coverage Map</span></h1>
+    <p class="sub">Live feeds pull nightly. <b>Dec 29, 2026 production: 2,657 permits, 13 subscribers, 13/13 sent.</b>
+    Every market below was verified feed-by-feed on Dec 29, 2026 — tap a state for its dataset, cadence, and build-order rank.</p>
+    <div class="chips">
+      <span class="chip"><b>2</b>&nbsp;states live today</span>
+      <span class="chip"><b>15</b>&nbsp;adapters ranked in the build order</span>
+      <span class="chip"><b>86,771</b>&nbsp;contractor establishments mapped (CBP 2023)</span>
+      <span class="chip"><b>0</b>&nbsp;feeds requiring an API key</span>
+    </div>
+    <div class="legend">
+      <span><i class="sw live"></i>Live — running today</span>
+      <span><i class="sw ranked"></i>Verified feed — in build order</span>
+      <span><i class="sw partial"></i>Feed exists — partial / not lead-grade</span>
+      <span><i class="sw nofeed"></i>No programmatic feed</span>
+      <span><i class="sw unmapped"></i>Not yet mapped</span>
+    </div>
+  </header>
+
+  <div class="map-scroll"><div class="grid" id="grid"></div></div>
+  <noscript><p style="color:var(--muted);margin-top:12px;">Enable JavaScript to explore the map. Arizona and Connecticut (Hartford) are live; the ranked build order is NYC, Philadelphia, Miami-Dade, Washington DC, Boston, Buffalo, Orlando, Cary NC, Raleigh, Pittsburgh, then alternates Baltimore, Hillsborough County FL, Prince George's County MD, Mecklenburg County NC, and Fairfax County VA.</p></noscript>
+
+  <section class="panel" id="panel" aria-live="polite"></section>
+
+  <footer>Lead Central · Built and operated by Emmanuel Nanadoum · Data as of December 29, 2026<br>
+  Feed survey: Eastern Seaboard (ME → FL), verified Dec 29, 2026 · Concentration: U.S. Census Bureau, County Business Patterns 2023 (NAICS 238160 roofing, 238220 plumbing/HVAC, 238210 electrical)</footer>
+</div>
+
+<script>
+var DATA = {
+/* LIVE */
+AZ:{n:"Arizona",s:"live",st:"Live — system running today",
+  feed:"8 live city feeds: Phoenix, Maricopa County, Tucson, Gilbert, Mesa, Peoria, Tempe, Scottsdale",
+  size:"2,657 permits pulled Dec 29, 2026", cad:"Nightly pull · morning digest",
+  con:"Not published — the Arizona feeds do not publish contractor names",
+  conc:"Not in the Eastern Seaboard survey — Arizona is the original production market",
+  note:"The production home market. <b>13 subscribers</b> received their digest on Dec 29, 2026 — 13 of 13 sent, 0 errors, 42 leads delivered."},
+CT:{n:"Connecticut",s:"live",st:"Live — system running today",rank:"Hartford feed live in production",
+  feed:"Hartford — Building Permits (ArcGIS FeatureServer, ex-Accela)",
+  size:"37,794 records, 2020–present", cad:"Nightly",
+  con:"No — Hartford publishes no contractor names",
+  conc:"2,698 contractor establishments (regional rank #11 of 18)",
+  note:"Hartford is the <b>only municipal permit API in Connecticut</b> — the other 168 towns are portal-only or paper. Adjacent asset: CT eLicense lists <b>2,693,501 credentials</b> with licensee names (enrichment, not permits). License: CC0."},
+/* RANKED */
+NY:{n:"New York",s:"ranked",st:"Verified feed — in build order",rank:"Build order #1 (NYC) · #6 (Buffalo)",
+  feed:"NYC DOB NOW Approved Permits + Electrical (Socrata) · Buffalo Permits (Socrata)",
+  size:"NYC 1,050,512 records · Buffalo 280,378 records", cad:"Daily — newest NYC issuance Dec 24, 2026",
+  con:"Yes — applicant business names + license numbers (NYC); contractor + license (Buffalo). No phone in the live NYC feed",
+  conc:"13,131 contractor establishments (state rank #2) · NY–Newark metro 14,047 — #1 metro in the region",
+  note:"The largest live feed in the region, in the densest contractor market. Rochester's fields are verified (contractor names ~93% filled) but its record count is <b>unverified</b>. Legacy NYC BIS data (3,991,979 rows) is backfill only — new issuance ended 2020."},
+PA:{n:"Pennsylvania",s:"ranked",st:"Verified feed — in build order",rank:"Build order #2 (Philadelphia) · #10 (Pittsburgh)",
+  feed:"Philadelphia L&I Permits (CARTO SQL) · Pittsburgh PLI Permits (WPRDC CKAN)",
+  size:"Philadelphia 947,432 permits (2007–present) · Pittsburgh 67,910", cad:"Daily",
+  con:"Yes — Philadelphia publishes contractor name + full contractor address, plus a 396,556-row contractor roster; Pittsburgh publishes contractor company",
+  conc:"7,780 contractor establishments (state rank #4)",
+  note:"Philadelphia carries the <b>best contractor data in the survey</b>. Pittsburgh caveat: plumbing permits are issued by the county health department and are not in the file."},
+FL:{n:"Florida",s:"ranked",st:"Verified feed — in build order",rank:"Build order #3 (Miami-Dade) · #7 (Orlando) · alternate (Hillsborough County)",
+  feed:"Miami-Dade County Permit Data (ArcGIS) · Orlando Permit Applications (Socrata) · Hillsborough County Issued Permits (ArcGIS)",
+  size:"Miami-Dade 498,497 · Hillsborough 112,024–175,619 across two live layers", cad:"Daily (Orlando updated Dec 28, 2026)",
+  con:"Yes — Miami-Dade publishes contractor name, number, phone, and address; Orlando publishes contractor name + address; Hillsborough publishes none",
+  conc:"18,060 contractor establishments — #1 state in the region (roofing #1 at 2,215) · Miami metro 5,263 (#2)",
+  note:"The biggest contractor pool in the East. Miami-Dade's feed covers unincorporated county + served municipalities, not the City of Miami. Blocked markets: Jacksonville, Broward, Palm Beach, Sarasota (portal-only)."},
+DC:{n:"District of Columbia",s:"ranked",st:"Verified feed — in build order",rank:"Build order #4",
+  feed:"DC Building Permits (ArcGIS FEEDS/DCRA) — one layer per year + rolling last-30-days layer",
+  size:"Last 30 days: 3,303 records · 2025 layer: 50,086 · history to 2009", cad:"Rolling — poll the 30-day layer nightly",
+  con:"Partial — permit applicant + owner names published; no field literally named contractor",
+  conc:"65 establishments inside DC itself · Washington metro 3,079 (metro rank #6)",
+  note:"License CC BY 4.0. Trap documented: DC “Construction Permits” are DDOT public-space permits (dumpsters, cranes) — excluded from this feed."},
+MA:{n:"Massachusetts",s:"ranked",st:"Verified feed — in build order",rank:"Build order #5 (Boston)",
+  feed:"Boston Approved Building Permits (CKAN) · Cambridge (Socrata) · Somerville (Socrata) · Worcester (ArcGIS)",
+  size:"Boston 673,700 records (2009–present) · Somerville 106,608 · Cambridge 14,543", cad:"Daily",
+  con:"Partial — Boston publishes applicant name only; Cambridge publishes licensed contractor names; Worcester lists a Contractor Name field (per-layer counts unverified)",
+  conc:"6,142 contractor establishments (state rank #7) · Boston metro 4,274 (#3)",
+  note:"Boston license: PDDL. Blockers: Springfield (OpenGov portal only) and Lowell (Tyler Munis, no feed). Massachusetts has no statewide permit database."},
+NC:{n:"North Carolina",s:"ranked",st:"Verified feed — in build order",rank:"Build order #8 (Cary) · #9 (Raleigh) · alternate (Mecklenburg County)",
+  feed:"Cary Permit Applications (OpenDataSoft) · Raleigh Building Permits (ArcGIS) · Mecklenburg County (ArcGIS)",
+  size:"Mecklenburg 482,300 · Raleigh 166,889 · Cary 89,538", cad:"Daily (Raleigh refreshes 5:30 pm)",
+  con:"Yes — Cary publishes contractor company, trade, and phone (the trade-richest schema in the survey, CC0); Raleigh's CONTRACTOR field is ~93% filled; Mecklenburg publishes owner names only",
+  conc:"7,878 contractor establishments (state rank #3)",
+  note:"Raleigh's feed excludes plumbing/electrical/mechanical permits — Cary covers the trades in the same metro. Mecklenburg terms restrict live commercial querying: the compliant pattern is bulk download-and-host."},
+MD:{n:"Maryland",s:"ranked",st:"Verified feed — in build order",rank:"Alternates #11 (Baltimore) · #13 (Prince George's County)",
+  feed:"Baltimore City Building Permits (ArcGIS) · Prince George's County (Socrata) · HB1193 Statewide Building Permit Data (Socrata)",
+  size:"Prince George's 461,634 · Baltimore 300,393 (2019–present) · HB1193 state feed 113,313 (2025+)", cad:"HB1193 monthly · Baltimore/Montgomery County daily",
+  con:"No — Maryland publishes no contractor names anywhere, despite the volume",
+  conc:"3,771 contractor establishments (state rank #9) · Baltimore metro 1,848 (#10)",
+  note:"HB1193 is the one genuinely lead-grade state feed in the survey: address-level, job cost, work description, Public Domain — but only 13 jurisdictions so far. Maryland digests must be built on address + work type + job cost. Prince George's recency needs validation before nightly use (post-2023 permits moved to a portal-only system)."},
+VA:{n:"Virginia",s:"ranked",st:"Verified feed — in build order",rank:"Alternate #15 (Fairfax County)",
+  feed:"Fairfax County Building Records PLUS (ArcGIS) · Loudoun County LandMARC (ArcGIS) · Virginia Beach (ArcGIS) · Norfolk (Socrata)",
+  size:"Loudoun 571,213 issued · Fairfax 147,088 · Virginia Beach 115,393", cad:"Nightly (Fairfax, county-stated)",
+  con:"No — none of the verified Virginia feeds publish contractor names or job value",
+  conc:"5,147 contractor establishments (state rank #8) · Washington metro share 3,079",
+  note:"Fairfax rows are applications — filter on record status for issued permits. Blockers: Alexandria and Richmond city are portal-only."},
+/* PARTIAL */
+NJ:{n:"New Jersey",s:"partial",st:"Feed exists — not lead-grade",
+  feed:"NJ DCA Construction Permit Data, statewide (Socrata)",
+  size:"2,676,916 records (from Jul 2021)", cad:"Monthly collection",
+  con:"No — and no street address, owner name, or work type is collected",
+  conc:"6,469 contractor establishments (state rank #5)",
+  note:"<b>Volume signal only.</b> Block/lot geography cannot drive address-level lead digests, so New Jersey is not in the build order despite the largest raw count in the survey. Newark and Jersey City are login/portal-only."},
+GA:{n:"Georgia",s:"partial",st:"Feed exists — partial",
+  feed:"DeKalb County Building Permit Applications (ArcGIS) · Atlanta feed disrupted",
+  size:"DeKalb 97,226 applications", cad:"DeKalb refreshes ~every 30 minutes",
+  con:"Applicant contact only (often an expediter) — no contractor of record",
+  conc:"6,398 contractor establishments (state rank #6) · Atlanta metro 3,832 (#5)",
+  note:"Atlanta is the <b>biggest concentration in the region with a broken feed</b> — its live layer stalled in the Accela → ATL OPAL transition. A recheck item, not a build. DeKalb is the working Georgia feed today."},
+SC:{n:"South Carolina",s:"partial",st:"Feed exists — partial",
+  feed:"Greenville Building Permits (ArcGIS) · Charleston Active Permits (ArcGIS)",
+  size:"Charleston 18,232 active permits · Greenville 4,331 (rolling 2-year window)", cad:"Greenville updates weekday evenings",
+  con:"Greenville: yes — contractor name + address · Charleston: no",
+  conc:"3,000 contractor establishments (state rank #10)",
+  note:"Small but real feeds. Columbia's Socrata feed has been dead since Jul 2022 — not a build. Horry County (Myrtle Beach) is an <b>unverified</b> lead: 9,745 records per a third-party mirror, endpoint not yet extracted."},
+RI:{n:"Rhode Island",s:"partial",st:"Feed exists — dead since 2020",
+  feed:"Providence DIS Permits, BLDS format (Socrata)",
+  size:"80,874 records — data ends Jan 2020", cad:"None — feed is dead",
+  con:"Yes — contractor full name, company, and license number (historical roster only)",
+  conc:"956 contractor establishments (state rank #14) · Providence metro 1,490 (#12)",
+  note:"A rich schema that stopped flowing in 2020. Current Providence permitting is OpenGov/ViewPoint portal-only. Useful only as a historical contractor roster."},
+/* NO FEED */
+ME:{n:"Maine",s:"nofeed",st:"No programmatic feed",
+  feed:"None for municipal building permits",
+  size:"Only find: LUPC land-use layer, 278 records (unorganized territories only)", cad:"—",
+  con:"Partial at best — LUPC lists the permittee (applicant), not the contractor",
+  conc:"1,553 contractor establishments (state rank #12) · Portland metro 683",
+  note:"Portland permits run on a Tyler EnerGov portal with no API; Bangor is paper/PDF only; the state Socrata portal is defunct. No nightly-API build exists in Maine today."},
+VT:{n:"Vermont",s:"nofeed",st:"No verified feed",
+  feed:"None verified",
+  size:"State catalog (data.vermont.gov) verified empty for permits — 0 results", cad:"—",
+  con:"—",
+  conc:"711 contractor establishments (state rank #16) · Burlington metro 219",
+  note:"One <b>unverified</b> lead: Burlington's BTVstat Hub lists OpenGov permit datasets (seen only via a third-party mirror). Montpelier is SmartGov search-only; Vermont has no county permit offices."},
+NH:{n:"New Hampshire",s:"nofeed",st:"No programmatic feed",
+  feed:"None found",
+  size:"NH GRANIT / Geodata Portal carries no building-permit layer (absence unverified)", cad:"—",
+  con:"—",
+  conc:"1,533 contractor establishments (state rank #13)",
+  note:"Manchester — the largest city — has no portal at all; trade applications are printed, signed, and mailed. Nashua is paper/PDF-email only. Only 31 of 234 towns have any online portal."},
+WV:{n:"West Virginia",s:"nofeed",st:"No programmatic feed",
+  feed:"None",
+  size:"State publishes only Census aggregate counts (3,962 housing units authorized in 2025)", cad:"—",
+  con:"—",
+  conc:"785 contractor establishments (state rank #15)",
+  note:"Charleston has no online portal at all — paper/in-person only. Huntington is a login-only contractor portal. Verdict in the survey: skip in the nightly pipeline; revisit only if a city launches open data."},
+DE:{n:"Delaware",s:"nofeed",st:"No programmatic feed",
+  feed:"None anywhere in the state",
+  size:"State catalog (data.delaware.gov) verified empty for building permits — 0 results", cad:"—",
+  con:"—",
+  conc:"694 contractor establishments (state rank #17)",
+  note:"Wilmington and New Castle County run ePlans/status lookups with no API. Delaware has no statewide building code; permitting is fragmented by design — the sparsest state in the survey."}
+};
+var UNMAPPED = "Not yet mapped — this state is outside the Dec 29, 2026 Eastern Seaboard survey (ME → FL). No feed data has been collected for it yet.";
+var POS = {AK:[0,0],VT:[9,0],NH:[10,0],ME:[11,0],
+WA:[0,1],ID:[1,1],MT:[2,1],ND:[3,1],MN:[4,1],WI:[5,1],MI:[6,1],NY:[8,1],MA:[9,1],RI:[10,1],
+OR:[0,2],NV:[1,2],WY:[2,2],SD:[3,2],IA:[4,2],IL:[5,2],IN:[6,2],OH:[7,2],PA:[8,2],NJ:[9,2],CT:[10,2],
+CA:[0,3],UT:[1,3],CO:[2,3],NE:[3,3],MO:[4,3],KY:[5,3],WV:[6,3],VA:[7,3],MD:[8,3],DE:[9,3],DC:[10,3],
+AZ:[1,4],NM:[2,4],KS:[3,4],AR:[4,4],TN:[5,4],NC:[7,4],SC:[8,4],
+OK:[3,5],LA:[4,5],MS:[5,5],AL:[6,5],GA:[7,5],
+HI:[0,6],TX:[3,6],FL:[8,6]};
+var NAMES = {AK:"Alaska",WA:"Washington",ID:"Idaho",MT:"Montana",ND:"North Dakota",MN:"Minnesota",WI:"Wisconsin",MI:"Michigan",OR:"Oregon",NV:"Nevada",WY:"Wyoming",SD:"South Dakota",IA:"Iowa",IL:"Illinois",IN:"Indiana",OH:"Ohio",CA:"California",UT:"Utah",CO:"Colorado",NE:"Nebraska",MO:"Missouri",KY:"Kentucky",NM:"New Mexico",KS:"Kansas",AR:"Arkansas",TN:"Tennessee",OK:"Oklahoma",LA:"Louisiana",MS:"Mississippi",AL:"Alabama",TX:"Texas",HI:"Hawaii"};
+var grid = document.getElementById("grid"), panel = document.getElementById("panel");
+function esc(t){var d=document.createElement("div"); d.textContent=t; return d.innerHTML;}
+function show(code){
+  var tiles = grid.querySelectorAll(".tile");
+  for(var i=0;i<tiles.length;i++){ tiles[i].classList.toggle("sel", tiles[i].getAttribute("data-code")===code); }
+  var d = DATA[code];
+  if(!d){
+    panel.innerHTML = '<span class="status st-unmapped">Not yet mapped</span><h2>'+esc(NAMES[code]||code)+'</h2><p class="note">'+esc(UNMAPPED)+'</p>';
+    return;
+  }
+  panel.innerHTML =
+    '<span class="status st-'+d.s+'">'+esc(d.st)+'</span>' +
+    '<h2>'+esc(d.n)+(d.rank?'<span class="rank">'+esc(d.rank)+'</span>':'')+'</h2>' +
+    '<div class="rows">' +
+    '<div class="row"><div class="k">Feed</div><div class="v">'+esc(d.feed)+'</div></div>' +
+    '<div class="row"><div class="k">Dataset size</div><div class="v">'+esc(d.size)+'</div></div>' +
+    '<div class="row"><div class="k">Update cadence</div><div class="v">'+esc(d.cad)+'</div></div>' +
+    '<div class="row"><div class="k">Contractor names / phones published?</div><div class="v">'+esc(d.con)+'</div></div>' +
+    '<div class="row"><div class="k">Contractor concentration (CBP 2023)</div><div class="v">'+esc(d.conc)+'</div></div>' +
+    '</div>' +
+    '<p class="note">'+d.note+'</p>';
+}
+Object.keys(POS).forEach(function(code){
+  var b = document.createElement("button");
+  b.className = "tile " + (DATA[code] ? DATA[code].s : "unmapped");
+  b.textContent = code;
+  b.setAttribute("data-code", code);
+  b.setAttribute("aria-label", (DATA[code]?DATA[code].n:NAMES[code]||code));
+  b.style.gridColumn = (POS[code][0]+1) + " / span 1";
+  b.style.gridRow = (POS[code][1]+1) + " / span 1";
+  b.addEventListener("click", function(){ show(code); });
+  grid.appendChild(b);
+});
+show("AZ");
+</script>
+</body>
+</html>
