@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permit Central — Fresh Permit Leads, Every Morning</title>
+<style>
+:root{
+  --ink:#0a0d12; --ink2:#10141c; --panel:#131926; --line:#232c3f;
+  --gold:#d4a72c; --gold2:#f0c75e; --txt:#e8ecf3; --mut:#8b96ab;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* header */
+header{border-bottom:1px solid var(--line);background:rgba(10,13,18,.92);position:sticky;top:0;z-index:50;backdrop-filter:blur(6px)}
+.hbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-weight:800;letter-spacing:.14em;font-size:19px}
+.logo b{color:var(--gold)}
+.hnav{display:flex;gap:10px}
+.hbtn{border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--txt)}
+.hbtn.gold{background:var(--gold);color:#14100a;border-color:var(--gold)}
+/* hero */
+.hero{padding:64px 0 8px;text-align:center}
+.kicker{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,7.5vw,84px);font-weight:900;letter-spacing:.02em;line-height:1.02;margin:14px 0 6px}
+.hero h1 span{color:var(--gold)}
+.promise{font-size:clamp(16.5px,2.4vw,21px);color:#c6cede;max-width:760px;margin:10px auto 0}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px auto 6px;max-width:920px}
+.counter{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 10px 16px}
+.counter .num{font-size:clamp(28px,4.4vw,42px);font-weight:900;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1}
+.counter .lbl{margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* ticker */
+.ticker-zone{margin:38px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+.tlabel{display:flex;align-items:center;gap:10px;justify-content:center;padding:12px 16px 2px;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#c6cede;text-align:center;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:pulse 1.6s ease-in-out infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(212,167,44,.5)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(212,167,44,0)}}
+.ticker{overflow:hidden;padding:14px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ttrack{display:inline-flex;align-items:center;white-space:nowrap;animation:scroll 150s linear infinite;will-change:transform}
+.ticker:hover .ttrack{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ti{display:inline-flex;align-items:baseline;gap:9px;padding:0 6px;font-size:15px}
+.tc{color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:13px}
+.tt{background:#1c2436;border:1px solid var(--line);border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c6cede}
+.td{color:var(--txt)}
+.tv{color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums}
+.tsep{color:#3a4562;padding:0 10px;font-size:10px}
+/* coverage */
+.coverage{padding:30px 0 4px;text-align:center}
+.coverage p{font-size:16.5px;color:#c6cede}
+.coverage a{color:var(--gold2);font-weight:700;border-bottom:1px solid var(--gold)}
+/* doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:44px 0 0}
+.door{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 28px;transition:border-color .2s,transform .2s}
+.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.door .dk{font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.door h3{font-size:24px;font-weight:800;margin:10px 0 8px}
+.door p{color:var(--mut);font-size:15px}
+.door .go{margin-top:16px;color:var(--gold2);font-weight:700;font-size:15px}
+/* pricing */
+.pricing{padding:58px 0 10px}
+.pricing h2{text-align:center;font-size:clamp(26px,4vw,36px);font-weight:900}
+.pricing .sub{text-align:center;color:var(--mut);margin-top:8px;font-size:15.5px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+.tier.mid{border-color:var(--gold)}
+.tier .tk{font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.tier h3{font-size:21px;font-weight:800;margin:8px 0 2px}
+.tier .price{font-size:30px;font-weight:900;color:var(--gold2);margin:10px 0 4px}
+.tier .per{color:var(--mut);font-size:13.5px}
+.tier p{color:#c6cede;font-size:14.5px;margin-top:12px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 34px;text-align:center;color:var(--mut);font-size:13px}
+@media (max-width:760px){
+  .counters{grid-template-columns:repeat(2,1fr)}
+  .doors{grid-template-columns:1fr}
+  .tiers{grid-template-columns:1fr}
+  .hnav .hbtn{padding:7px 10px;font-size:12.5px}
+  .hero{padding:44px 0 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ttrack{animation:none}
+  .dot{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <div class="logo">PERMIT <b>CENTRAL</b></div>
+    <nav class="hnav">
+      <a class="hbtn" href="https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html">Client Login</a>
+      <a class="hbtn gold" href="#pricing">See Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="kicker">Live Municipal Permit Data</div>
+  <h1>PERMIT <span>CENTRAL</span></h1>
+  <p class="promise">Fresh permit leads, pulled nightly from live municipal data, delivered to your inbox every morning — before your competitors even know the job exists.</p>
+  <div class="counters">
+    <div class="counter"><div class="num" data-count="2657">2,657</div><div class="lbl">Permits · Last Run</div></div>
+    <div class="counter"><div class="num" data-count="8">8</div><div class="lbl">Live Feeds</div></div>
+    <div class="counter"><div class="num" data-count="42">42</div><div class="lbl">Leads Delivered Dec 29</div></div>
+    <div class="counter"><div class="num" data-count="13">13</div><div class="lbl">Contractor Subscribers</div></div>
+  </div>
+</section>
+
+<section class="ticker-zone">
+  <div class="tlabel"><span class="dot"></span> Latest pull — December 29, 2026 · 2,657 permits · Real records from the production feed</div>
+  <div class="ticker"><div class="ttrack"><span class="ti"><span class="tc">TEMPE</span><span class="tt">Plumbing</span><span class="td">RE-ROUTE OF MAIN SEWER LINE</span> <span class="tv">$12,500</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">Plumbing</span><span class="td">The natural gas yard line between the meter and the house has failed and will not hold pressure. The…</span> <span class="tv">$4,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">Plumbing</span><span class="td">Replace water heater with new 30-gallon gas water heater (Bradford White HUD Water Heater)</span> <span class="tv">$2,034</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Solar</span><span class="td">11.50 KW AC PV &amp; 13.50 KWH BESS</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Solar</span><span class="td">STATIONARY LEAD ACID BATTERY SYSTEM</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Remodel</span><span class="td">OCC FROM R-3 TO R-4 COND 1</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Remodel</span><span class="td">REPAIR GARAGE AMES CONSTRUCTION</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Plumbing</span><span class="td">14TH &amp; WAHALLA SEWER MAIN</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Landscaping</span><span class="td">MARTIN COMMERCIAL PINNACLE PEAK</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">Fence</span><span class="td">STP2600039 // PRODUCTION SINGLE FAMILY RESIDENCE // PLAN 1613 // STANDARD ELEVATION // FRONT-ENTRY…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">Fence</span><span class="td">STP2600039 // PRODUCTION SINGLE FAMILY RESIDENCE // PLAN 1613 // STANDARD ELEVATION // FRONT-ENTRY…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">New Construction</span><span class="td">BUILDING G // MAIN PERMIT BLDC2600773</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">New Construction</span><span class="td">BUILDING E // MAIN PERMIT BLDC2600773</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">HVAC</span><span class="td">New gas line installation from abandoned furnace to new kitchen gas cooktop, approximately 30-35 feet,…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">Pool</span><span class="td">500-GAL A/G PROPANE TANK AND 13&#x27; LF OF GAS LINE RUN TO CONNECT 400K BTU POOL HEATER.</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Remodel</span><span class="td">Lusitano - Plan Addition</span> <span class="tv">$988,892</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Remodel</span><span class="td">Lusitano - Plan Addition</span> <span class="tv">$988,892</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Pool</span><span class="td">GREENFIELD LAKES</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Pool</span><span class="td">Hamstra Dairy Phase 3</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">Remodel</span><span class="td">Group A, B, and S-1 occupancies. Type III-B construction. 202,695 SF. Occupancy load 1,053. Existing…</span> <span class="tv">$47,118,811</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">Landscaping</span><span class="td">Development of new 25,619 SF, type VB construction, group B and S1 occupancy office bldg. Scope to…</span> <span class="tv">$4,304,341</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">HVAC</span><span class="td">Installation of temporary portable generators on-site in 30,371 SF area, enclosed with 32ft tall sound…</span> <span class="tv">$2,530,334</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">Landscaping</span><span class="td">New 7,563 SF single-story parish office building with 1,852 SF outdoor courtyard, 375 SF covered entry,…</span> <span class="tv">$2,113,224</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">Solar</span><span class="td">NEW PHOTOVOLTAIC SYSTEM 3.360 KW DC</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">Solar</span><span class="td">FIRE DAMAGE REPAIR, REPLACE 200A SES (Smoke/co detectors update to 2018 IRC) (Reconnect PV system like…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">HVAC</span><span class="td">Detached garage with 30A SUB &amp; A/C for gym use.</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">Remodel</span><span class="td">1 ST SF RES 5580-C LOT-132 (2018) SPRINKLERS NO OPTIONS - PC26014, ADD PAVERS, COVERED PATIO, COVERED…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">Remodel</span><span class="td">Tenant improvement of existing office building, new addition/building, and associated site improvements.</span> <span class="tv">$2,500,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">Solar</span><span class="td">NEW PHOTOVOLTAIC SHADE CANOPIES</span> <span class="tv">$508,320</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">HVAC</span><span class="td">MINOR IMPROVEMENTS TO EXISTING PARTITIONS AND DOORS, NEW LIGHTNING AND NEW DUCT LAYOUT.</span> <span class="tv">$470,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">New Construction</span><span class="td">[MAIN PERMIT - ALL FEES ASSOCIATED WITH THE PERMITS FOR THIS PROJECT ARE ON THIS PERMIT] New resident…</span> <span class="tv">$15,000,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">HVAC</span><span class="td">TUCSON FIRE STATION NO. 3 IS A NEW TWO STORY FIRE STATION OF 15,000 SQUARE FEET. THE PROPOSED FACILITY…</span> <span class="tv">$1,513,631</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">HVAC</span><span class="td">Interior tenant improvement/remodel of an existing Journeys retail space, including new storefront,…</span> <span class="tv">$608,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">Solar</span><span class="td">BUILDING - 7 / SOLAR PV SYSTEM - G</span> <span class="tv">$500,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">SCOTTSDALE</span><span class="tt">New Construction</span><span class="td">Aria at Silverstone</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">SCOTTSDALE</span><span class="tt">New Construction</span><span class="td">Aria at Silverstone</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">Plumbing</span><span class="td">RE-ROUTE OF MAIN SEWER LINE</span> <span class="tv">$12,500</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">Plumbing</span><span class="td">The natural gas yard line between the meter and the house has failed and will not hold pressure. The…</span> <span class="tv">$4,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">Plumbing</span><span class="td">Replace water heater with new 30-gallon gas water heater (Bradford White HUD Water Heater)</span> <span class="tv">$2,034</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Solar</span><span class="td">11.50 KW AC PV &amp; 13.50 KWH BESS</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Solar</span><span class="td">STATIONARY LEAD ACID BATTERY SYSTEM</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Remodel</span><span class="td">OCC FROM R-3 TO R-4 COND 1</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Remodel</span><span class="td">REPAIR GARAGE AMES CONSTRUCTION</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Plumbing</span><span class="td">14TH &amp; WAHALLA SEWER MAIN</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PHOENIX</span><span class="tt">Landscaping</span><span class="td">MARTIN COMMERCIAL PINNACLE PEAK</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">Fence</span><span class="td">STP2600039 // PRODUCTION SINGLE FAMILY RESIDENCE // PLAN 1613 // STANDARD ELEVATION // FRONT-ENTRY…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">Fence</span><span class="td">STP2600039 // PRODUCTION SINGLE FAMILY RESIDENCE // PLAN 1613 // STANDARD ELEVATION // FRONT-ENTRY…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">New Construction</span><span class="td">BUILDING G // MAIN PERMIT BLDC2600773</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">New Construction</span><span class="td">BUILDING E // MAIN PERMIT BLDC2600773</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">HVAC</span><span class="td">New gas line installation from abandoned furnace to new kitchen gas cooktop, approximately 30-35 feet,…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MARICOPA COUNTY</span><span class="tt">Pool</span><span class="td">500-GAL A/G PROPANE TANK AND 13&#x27; LF OF GAS LINE RUN TO CONNECT 400K BTU POOL HEATER.</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Remodel</span><span class="td">Lusitano - Plan Addition</span> <span class="tv">$988,892</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Remodel</span><span class="td">Lusitano - Plan Addition</span> <span class="tv">$988,892</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Pool</span><span class="td">GREENFIELD LAKES</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">GILBERT</span><span class="tt">Pool</span><span class="td">Hamstra Dairy Phase 3</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">Remodel</span><span class="td">Group A, B, and S-1 occupancies. Type III-B construction. 202,695 SF. Occupancy load 1,053. Existing…</span> <span class="tv">$47,118,811</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">Landscaping</span><span class="td">Development of new 25,619 SF, type VB construction, group B and S1 occupancy office bldg. Scope to…</span> <span class="tv">$4,304,341</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">HVAC</span><span class="td">Installation of temporary portable generators on-site in 30,371 SF area, enclosed with 32ft tall sound…</span> <span class="tv">$2,530,334</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">MESA</span><span class="tt">Landscaping</span><span class="td">New 7,563 SF single-story parish office building with 1,852 SF outdoor courtyard, 375 SF covered entry,…</span> <span class="tv">$2,113,224</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">Solar</span><span class="td">NEW PHOTOVOLTAIC SYSTEM 3.360 KW DC</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">Solar</span><span class="td">FIRE DAMAGE REPAIR, REPLACE 200A SES (Smoke/co detectors update to 2018 IRC) (Reconnect PV system like…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">HVAC</span><span class="td">Detached garage with 30A SUB &amp; A/C for gym use.</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">PEORIA</span><span class="tt">Remodel</span><span class="td">1 ST SF RES 5580-C LOT-132 (2018) SPRINKLERS NO OPTIONS - PC26014, ADD PAVERS, COVERED PATIO, COVERED…</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">Remodel</span><span class="td">Tenant improvement of existing office building, new addition/building, and associated site improvements.</span> <span class="tv">$2,500,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">Solar</span><span class="td">NEW PHOTOVOLTAIC SHADE CANOPIES</span> <span class="tv">$508,320</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TEMPE</span><span class="tt">HVAC</span><span class="td">MINOR IMPROVEMENTS TO EXISTING PARTITIONS AND DOORS, NEW LIGHTNING AND NEW DUCT LAYOUT.</span> <span class="tv">$470,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">New Construction</span><span class="td">[MAIN PERMIT - ALL FEES ASSOCIATED WITH THE PERMITS FOR THIS PROJECT ARE ON THIS PERMIT] New resident…</span> <span class="tv">$15,000,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">HVAC</span><span class="td">TUCSON FIRE STATION NO. 3 IS A NEW TWO STORY FIRE STATION OF 15,000 SQUARE FEET. THE PROPOSED FACILITY…</span> <span class="tv">$1,513,631</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">HVAC</span><span class="td">Interior tenant improvement/remodel of an existing Journeys retail space, including new storefront,…</span> <span class="tv">$608,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">TUCSON</span><span class="tt">Solar</span><span class="td">BUILDING - 7 / SOLAR PV SYSTEM - G</span> <span class="tv">$500,000</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">SCOTTSDALE</span><span class="tt">New Construction</span><span class="td">Aria at Silverstone</span></span><span class="tsep">◆</span><span class="ti"><span class="tc">SCOTTSDALE</span><span class="tt">New Construction</span><span class="td">Aria at Silverstone</span></span><span class="tsep">◆</span></div></div>
+</section>
+
+<section class="coverage wrap">
+  <p>Live in Arizona · Hartford, CT live · New York City, Philadelphia, and Miami-Dade next in build order. <a href="https://nanadoum81.github.io/portfolio/lead-central-case/coverage-map/">See the national coverage map →</a></p>
+</section>
+
+<section class="wrap">
+  <div class="doors">
+    <a class="door" href="https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html">
+      <div class="dk">For Contractors</div>
+      <h3>See your leads</h3>
+      <p>Step into the client view: the morning digest inbox and the lead file your crew works from — real permits, tagged by trade and territory.</p>
+      <div class="go">Open the client view →</div>
+    </a>
+    <a class="door" href="https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html">
+      <div class="dk">For Operators</div>
+      <h3>The full system</h3>
+      <p>The operator overview: every feed, every run, every subscriber — the machine that turns municipal permit data into delivered leads.</p>
+      <div class="go">Open the system overview →</div>
+    </a>
+  </div>
+</section>
+
+<section class="pricing wrap" id="pricing">
+  <h2>Own the system. Stop renting leads.</h2>
+  <p class="sub">Three ways in — every tier runs on the same live permit pipeline.</p>
+  <div class="tiers">
+    <div class="tier">
+      <div class="tk">Tier 1</div>
+      <h3>Lead Feed</h3>
+      <div class="price">$495<span class="per"> /mo</span></div>
+      <p>The daily digest for one trade and one territory — fresh permit leads in your inbox every morning, with the lead file to work them.</p>
+    </div>
+    <div class="tier mid">
+      <div class="tk">Tier 2</div>
+      <h3>Lead System</h3>
+      <div class="price">$50,000</div>
+      <div class="per">year one</div>
+      <p>The full interactive CRM deployed for your company — dashboard, pipeline runs, subscribers, and the client view, wired to the live feeds.</p>
+    </div>
+    <div class="tier">
+      <div class="tk">Tier 3</div>
+      <h3>Revenue System</h3>
+      <div class="price">$100,000</div>
+      <div class="per">year one</div>
+      <p>The complete build for operators running multiple markets — the full system, deployed end to end across your territories.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Permit Central · Built and operated by Emmanuel Nanadoum · Data as of December 29, 2026 — generated from production logs.</div>
+</footer>
+
+<script>
+(function(){
+  // Animated counters (progressive: final values already in the HTML)
+  var nums = document.querySelectorAll('.num[data-count]');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  nums.forEach(function(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce || !target) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1400;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>
