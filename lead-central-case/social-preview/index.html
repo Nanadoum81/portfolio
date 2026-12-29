@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead Central — Posts Awaiting Your Approval</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #eef0f2;
+    color: #1c1e21;
+    padding: 32px 16px 48px;
+  }
+  .page-head { max-width: 680px; margin: 0 auto 28px; text-align: center; }
+  .page-head h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #101418; }
+  .page-head p { margin-top: 8px; font-size: 15px; color: #4b5563; }
+  .post-wrap { position: relative; max-width: 680px; margin: 0 auto 36px; }
+  .stamp {
+    position: absolute; top: 14px; right: 14px; z-index: 5;
+    border: 2.5px solid #c0392b; color: #c0392b;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.12em;
+    padding: 4px 10px; border-radius: 4px;
+    transform: rotate(4deg);
+    background: rgba(255,255,255,0.85);
+    pointer-events: none; white-space: nowrap;
+  }
+  .platform-label {
+    max-width: 680px; margin: 0 auto 8px; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #6b7280;
+  }
+  a { overflow-wrap: anywhere; word-break: break-word; }
+
+  /* ---------- shared post body ---------- */
+  .post-body { font-size: 15px; line-height: 1.55; color: #191919; }
+  .post-body p { margin-bottom: 12px; }
+  .post-body p:last-child { margin-bottom: 0; }
+
+  /* ---------- LinkedIn ---------- */
+  .li-card {
+    background: #fff; border: 1px solid #d9d9d9; border-radius: 8px;
+    padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .li-head { display: flex; gap: 10px; align-items: flex-start; }
+  .li-avatar {
+    width: 52px; height: 52px; border-radius: 50%; flex: 0 0 52px;
+    background: #0a66c2; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 700;
+  }
+  .li-name { font-size: 15px; font-weight: 700; color: rgba(0,0,0,0.9); }
+  .li-headline { font-size: 12.5px; color: rgba(0,0,0,0.6); line-height: 1.35; margin-top: 1px; padding-right: 130px; }
+  .li-time { font-size: 12px; color: rgba(0,0,0,0.6); margin-top: 1px; }
+  .li-body { margin-top: 10px; }
+  .li-body a { color: #0a66c2; text-decoration: none; font-weight: 600; }
+  .li-actions {
+    display: flex; justify-content: space-around; border-top: 1px solid #e8e8e8;
+    margin-top: 14px; padding: 4px 0;
+  }
+  .li-actions span {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: 600; color: rgba(0,0,0,0.6);
+    padding: 8px 10px;
+  }
+  .li-actions svg { width: 20px; height: 20px; fill: rgba(0,0,0,0.6); }
+
+  /* ---------- Facebook ---------- */
+  .fb-card {
+    background: #fff; border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.04);
+    padding: 14px 16px 6px;
+  }
+  .fb-head { display: flex; gap: 10px; align-items: center; }
+  .fb-avatar {
+    width: 44px; height: 44px; border-radius: 50%; flex: 0 0 44px;
+    background: #1877f2; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700;
+  }
+  .fb-name { font-size: 15px; font-weight: 700; color: #050505; }
+  .fb-time { font-size: 12.5px; color: #65676b; }
+  .fb-body { margin-top: 10px; font-size: 15px; color: #050505; }
+  .fb-body a { color: #1877f2; text-decoration: none; }
+  .fb-actions {
+    display: flex; justify-content: space-around; border-top: 1px solid #ced0d4;
+    margin-top: 14px; padding: 4px 0;
+  }
+  .fb-actions span {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 600; color: #65676b; padding: 7px 10px;
+  }
+  .fb-actions svg { width: 19px; height: 19px; fill: #65676b; }
+
+  /* ---------- Craigslist ---------- */
+  .cl-card {
+    background: #fff; border: 1px solid #ccc; padding: 18px 20px 16px;
+    font-family: "Times New Roman", Times, serif;
+  }
+  .cl-crumbs { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #666; margin-bottom: 12px; }
+  .cl-crumbs b { color: #00c; font-weight: 400; }
+  .cl-title {
+    font-family: Arial, Helvetica, sans-serif; font-size: 21px; font-weight: 700;
+    color: #00c; text-decoration: underline; line-height: 1.3; padding-right: 120px;
+  }
+  .cl-meta { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #666; margin: 8px 0 12px; }
+  .cl-reply {
+    display: inline-block; font-family: Arial, Helvetica, sans-serif; font-size: 13px;
+    background: linear-gradient(#fdfdfd, #e8e8e8); border: 1px solid #b5b5b5; border-radius: 3px;
+    padding: 5px 16px; color: #222; margin-bottom: 14px;
+  }
+  .cl-body { font-size: 16.5px; line-height: 1.5; color: #222; }
+  .cl-body p { margin-bottom: 12px; }
+  .cl-body p:last-child { margin-bottom: 0; }
+  .cl-body a { color: #00c; }
+  .cl-foot {
+    font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; color: #888;
+    border-top: 1px solid #ddd; margin-top: 14px; padding-top: 8px;
+  }
+
+  .page-foot { max-width: 680px; margin: 8px auto 0; text-align: center; font-size: 13px; color: #6b7280; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    body { padding: 20px 10px 36px; }
+    .page-head h1 { font-size: 21px; }
+    .li-headline { padding-right: 0; }
+    .cl-title { padding-right: 0; font-size: 18px; }
+    .stamp { top: 10px; right: 10px; font-size: 10.5px; }
+    .li-card, .fb-card, .cl-card { padding-top: 46px; }
+    .li-actions span, .fb-actions span { font-size: 12.5px; padding: 7px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>Lead Central — Posts Awaiting Your Approval</h1>
+  <p>Nothing here is posted. Every post goes live only on Emmanuel's go.</p>
+</header>
+
+<!-- ============ 1. LINKEDIN ============ -->
+<div class="platform-label">LinkedIn — Post 1 of 1</div>
+<div class="post-wrap">
+  <div class="stamp">DRAFT — NOT POSTED</div>
+  <article class="li-card">
+    <div class="li-head">
+      <div class="li-avatar">EN</div>
+      <div>
+        <div class="li-name">Emmanuel Nanadoum</div>
+        <div class="li-headline">Forward Deployed Engineer | AI Implementation &amp; Customer Deployment</div>
+        <div class="li-time">now • 🌐</div>
+      </div>
+    </div>
+    <div class="post-body li-body">
+      <p>On December 28, the largest feed in my production system returned zero records.</p>
+      <p>Lead Central pulls building permits from nine municipal feeds every night — ArcGIS, Socrata, Accela, EnerGov, each with its own schema and its own way of failing — normalizes them into one dataset, and emails a filtered digest to 13 contractor businesses at 7 AM.</p>
+      <p>That night, Phoenix sent nothing. 689 permits the night before. 689 the night before that. Zero.</p>
+      <p>Here's what the system did:<br>
+      → The pull is isolated per feed, so the other seven delivered 1,917 permits.<br>
+      → The zero stayed visible in the data. No back-filling, no smoothing.<br>
+      → The send gate held every Phoenix digest — the system never mails an empty digest, so 7 subscribers got an honest "no leads" instead of a fake one.<br>
+      → The next morning Phoenix was back (723), the pull totaled 2,657 permits, and 13 of 13 digests went out with zero errors — each send proven by a provider message ID in the log.</p>
+      <p>One of the nine adapters, for a city with no public permit API at all, is built to fail loudly on every run. A silent zero is the worst output a data system can produce, so I engineered it out.</p>
+      <p>The same architecture now runs against a second state — Hartford, CT, 37,794 records on a public feed — and it cost exactly one new adapter function.</p>
+      <p>Integration was the product. Failure handling was the proof.</p>
+      <p>If you're hiring forward deployed engineers who ship and operate real systems, I'd like to talk. And if you run a business sitting on messy public or partner data that should be working for you every morning — I'd like to talk to you too.</p>
+      <p>The full case study: <a href="https://nanadoum81.github.io/portfolio/lead-central-case/formats/c-package-v2.html">https://nanadoum81.github.io/portfolio/lead-central-case/formats/c-package-v2.html</a><br>
+      Live demo: <a href="https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html">https://nanadoum81.github.io/portfolio/lead-central-case/crm-demo/index.html</a><br>
+      Every number in it is a count from the system's own logs.</p>
+      <p><a href="#">#ForwardDeployedEngineering</a> <a href="#">#DataEngineering</a> <a href="#">#AIImplementation</a></p>
+    </div>
+    <div class="li-actions">
+      <span><svg viewBox="0 0 24 24"><path d="M7 22V11L12.5 2.6c.2-.3.6-.5 1-.4 1 .1 1.7 1 1.6 2l-.7 4.3h5.3c.9 0 1.6.8 1.4 1.7l-1.2 6.6c-.2 1.2-1.2 2-2.4 2H7zM2 11h4v11H2z"/></svg>Like</span>
+      <span><svg viewBox="0 0 24 24"><path d="M7 9h10v2H7zM7 12h7v2H7zM21 3H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h4v4l6.5-4H21a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z"/></svg>Comment</span>
+      <span><svg viewBox="0 0 24 24"><path d="M13.5 3.5 18 8l-4.5 4.5V9H8a3 3 0 0 0-3 3v1H3v-1a5 5 0 0 1 5-5h5.5V3.5zM10.5 20.5 6 16l4.5-4.5V15H16a3 3 0 0 0 3-3V11h2v1a5 5 0 0 1-5 5h-5.5v3.5z"/></svg>Repost</span>
+      <span><svg viewBox="0 0 24 24"><path d="M22 2 11 13 2 9.5 22 2zM22 2 15 22l-4-9-9-3.5L22 2z" fill="none" stroke="rgba(0,0,0,0.6)" stroke-width="1.8"/></svg>Send</span>
+    </div>
+  </article>
+</div>
+
+<!-- ============ 2. FACEBOOK — MARKET DATA ============ -->
+<div class="platform-label">Facebook — Market Data Post</div>
+<div class="post-wrap">
+  <div class="stamp">DRAFT — NOT POSTED</div>
+  <article class="fb-card">
+    <div class="fb-head">
+      <div class="fb-avatar">LC</div>
+      <div>
+        <div class="fb-name">Lead Central</div>
+        <div class="fb-time">now • 🌐</div>
+      </div>
+    </div>
+    <div class="post-body fb-body">
+      <p>Ran the numbers on last week's NYC permits, figured this group would want them: 1,628 unique permits issued across the five boroughs in 7 days. Plumbing 258 · HVAC 188 · Roofing 123 · Solar 46. Manhattan filed the most (555), then Brooklyn (477) and Queens (335).</p>
+      <p>We pull the city's permit feed nightly for our lead system, so this is straight from DOB data — happy to break it down by borough or trade if anyone wants their slice. The full live map of what's being pulled where: <a href="https://nanadoum81.github.io/portfolio/lead-central-case/coverage-map/">https://nanadoum81.github.io/portfolio/lead-central-case/coverage-map/</a></p>
+    </div>
+    <div class="fb-actions">
+      <span><svg viewBox="0 0 24 24"><path d="M7 22V11L12.5 2.6c.2-.3.6-.5 1-.4 1 .1 1.7 1 1.6 2l-.7 4.3h5.3c.9 0 1.6.8 1.4 1.7l-1.2 6.6c-.2 1.2-1.2 2-2.4 2H7zM2 11h4v11H2z"/></svg>Like</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7-.1 1-.5 2.3-1.2 3.3 0 0 2.8-.2 4.7-1.5.9.2 1.8.3 2.8.3 5.5 0 10-3.9 10-8.8S17.5 3 12 3z"/></svg>Comment</span>
+      <span><svg viewBox="0 0 24 24"><path d="M13 5.5V3l8 7-8 7v-2.5C7 14.5 4 16 2 19c.5-6 3.5-10.5 11-13.5z"/></svg>Share</span>
+    </div>
+  </article>
+</div>
+
+<!-- ============ 3. FACEBOOK — OFFER ============ -->
+<div class="platform-label">Facebook — Offer Post</div>
+<div class="post-wrap">
+  <div class="stamp">DRAFT — NOT POSTED</div>
+  <article class="fb-card">
+    <div class="fb-head">
+      <div class="fb-avatar">LC</div>
+      <div>
+        <div class="fb-name">Lead Central</div>
+        <div class="fb-time">now • 🌐</div>
+      </div>
+    </div>
+    <div class="post-body fb-body">
+      <p>NY contractors: we just turned on New York in Lead Central — the system that's been pulling 2,657 permits a night in Arizona for 13 subscriber companies there. It pulls NYC's permit feed nightly, tags every permit by trade, and sends you a morning list of the jobs filed in your boroughs. Not shared leads — your list.</p>
+      <p>First NYC companies start with a free sample digest (this week's real permits for your trade), then $495/mo if it's worth it. Bigger shops: there's a full CRM version with territory exclusivity — details on the page. Live ticker and demo: <a href="https://nanadoum81.github.io/portfolio/lead-central-case/gateway/">https://nanadoum81.github.io/portfolio/lead-central-case/gateway/</a></p>
+      <p>Comment your trade + boroughs and we'll send the sample.</p>
+    </div>
+    <div class="fb-actions">
+      <span><svg viewBox="0 0 24 24"><path d="M7 22V11L12.5 2.6c.2-.3.6-.5 1-.4 1 .1 1.7 1 1.6 2l-.7 4.3h5.3c.9 0 1.6.8 1.4 1.7l-1.2 6.6c-.2 1.2-1.2 2-2.4 2H7zM2 11h4v11H2z"/></svg>Like</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7-.1 1-.5 2.3-1.2 3.3 0 0 2.8-.2 4.7-1.5.9.2 1.8.3 2.8.3 5.5 0 10-3.9 10-8.8S17.5 3 12 3z"/></svg>Comment</span>
+      <span><svg viewBox="0 0 24 24"><path d="M13 5.5V3l8 7-8 7v-2.5C7 14.5 4 16 2 19c.5-6 3.5-10.5 11-13.5z"/></svg>Share</span>
+    </div>
+  </article>
+</div>
+
+<!-- ============ 4. CRAIGSLIST — ROOFING ============ -->
+<div class="platform-label">Craigslist — NYC · Roofing</div>
+<div class="post-wrap">
+  <div class="stamp">DRAFT — NOT POSTED</div>
+  <article class="cl-card">
+    <div class="cl-crumbs">new york craigslist &gt; services &gt; <b>skilled trade services</b></div>
+    <div class="cl-title">NYC Roofers: 123 Roofing Permits Issued Last Week — See Them Before Your Competitors Do</div>
+    <div class="cl-meta">Posted in: new york &gt; services &gt; skilled trade services</div>
+    <span class="cl-reply">reply</span>
+    <div class="cl-body">
+      <p>Last week the city issued 1,628 building permits. We know, because our system pulled every one of them — and 123 were roofing jobs, with the address, the job description, and the permit details, across all five boroughs.</p>
+      <p>That's what Lead Central does. Every night it pulls the city's fresh permit data, tags it by trade, and every morning the contractors on it get their list: the roofing jobs filed in their boroughs, in their inbox, before the day starts. No shared leads. No bidding against four other roofers for the same homeowner. The list is yours.</p>
+      <p>This is already running every night in Arizona — 2,657 permits pulled last run, 13 contractors getting their digests, zero errors. New York is the next market, and we're onboarding the first NYC roofing companies now.</p>
+      <p>Start with a free sample: we'll send you this week's actual NYC roofing permits — the real list, not a teaser — and you decide if it's worth $495/mo to get it every morning.</p>
+      <p>See the live system, the coverage map, and a working demo here:<br><a href="https://nanadoum81.github.io/portfolio/lead-central-case/gateway/">https://nanadoum81.github.io/portfolio/lead-central-case/gateway/</a></p>
+      <p>Reply to this post and tell us your boroughs. We'll send the sample.</p>
+      <p>— Lead Central · Permit Central</p>
+    </div>
+    <div class="cl-foot">it's NOT ok to contact this poster with services or other commercial interests</div>
+  </article>
+</div>
+
+<!-- ============ 5. CRAIGSLIST — HVAC ============ -->
+<div class="platform-label">Craigslist — NYC · HVAC</div>
+<div class="post-wrap">
+  <div class="stamp">DRAFT — NOT POSTED</div>
+  <article class="cl-card">
+    <div class="cl-crumbs">new york craigslist &gt; services &gt; <b>skilled trade services</b></div>
+    <div class="cl-title">NYC HVAC Companies: 188 HVAC Permits Filed in 7 Days — Get the List Every Morning</div>
+    <div class="cl-meta">Posted in: new york &gt; services &gt; skilled trade services</div>
+    <span class="cl-reply">reply</span>
+    <div class="cl-body">
+      <p>In the last 7 days of issued NYC permits, 188 were HVAC jobs. We pulled all 1,628 permits the city issued in that window — Manhattan 555, Brooklyn 477, Queens 335, Bronx 196, Staten Island 65 — and tagged every one by trade.</p>
+      <p>Lead Central turns the city's permit feed into a morning lead list for contractors. Nightly pull, trade tagging, morning digest: the HVAC jobs filed in your boroughs, with addresses and job descriptions, in your inbox before your first truck rolls. Your list isn't sold to the shop across town — that's the whole point of owning the feed instead of renting shared leads.</p>
+      <p>Running live in Arizona right now (2,657 permits last run, 13 subscribers, every digest delivered). Hartford, Connecticut is live too — 37,794 records. New York onboarding is open.</p>
+      <p>Free sample first: reply with your boroughs and we'll send this week's real NYC HVAC permit list. If it earns a spot in your morning, the full feed is $495/mo for one trade and one territory.</p>
+      <p>Live ticker, coverage map, and the working demo:<br><a href="https://nanadoum81.github.io/portfolio/lead-central-case/gateway/">https://nanadoum81.github.io/portfolio/lead-central-case/gateway/</a></p>
+      <p>— Lead Central · Permit Central</p>
+    </div>
+    <div class="cl-foot">it's NOT ok to contact this poster with services or other commercial interests</div>
+  </article>
+</div>
+
+<!-- ============ 6. CRAIGSLIST — PLUMBING ============ -->
+<div class="platform-label">Craigslist — NYC · Plumbing</div>
+<div class="post-wrap">
+  <div class="stamp">DRAFT — NOT POSTED</div>
+  <article class="cl-card">
+    <div class="cl-crumbs">new york craigslist &gt; services &gt; <b>skilled trade services</b></div>
+    <div class="cl-title">NYC Plumbers: 258 Plumbing Permits in One Week — The List Exists. Get It Daily.</div>
+    <div class="cl-meta">Posted in: new york &gt; services &gt; skilled trade services</div>
+    <span class="cl-reply">reply</span>
+    <div class="cl-body">
+      <p>Plumbing was the biggest trade in last week's NYC permit pull: 258 plumbing jobs out of 1,628 unique permits issued across the five boroughs. Every one has an address, a job description, and the contractor business name on the record.</p>
+      <p>Lead Central pulls the city's permit data every night, tags it by trade, and delivers a morning digest built for one trade in one territory. Plumbers on the system open their inbox to the week's new plumbing work in their boroughs — not leads shared with five competitors, not last month's leftovers.</p>
+      <p>The same system runs every night in Arizona: 2,657 permits on the last run, 13 contractor subscribers, 13 of 13 digests sent, 42 leads delivered. New York is market number two, and the first NYC plumbing companies are being onboarded now.</p>
+      <p>Start free: reply with the boroughs you cover and we'll send you this week's actual NYC plumbing permits as a sample. The daily feed is $495/mo if you want it every morning.</p>
+      <p>See it live — ticker, map, and demo:<br><a href="https://nanadoum81.github.io/portfolio/lead-central-case/gateway/">https://nanadoum81.github.io/portfolio/lead-central-case/gateway/</a></p>
+      <p>— Lead Central · Permit Central</p>
+    </div>
+    <div class="cl-foot">it's NOT ok to contact this poster with services or other commercial interests</div>
+  </article>
+</div>
+
+<footer class="page-foot">
+  Lead Central · Built and operated by Emmanuel Nanadoum · Drafts as of December 29, 2026.
+</footer>
+
+</body>
+</html>
